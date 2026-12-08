@@ -1,0 +1,388 @@
+[
+  {
+    "rule_id": "R3_01",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.de_may=khong_no",
+      "khoi_dong.tieng_de=quay_yeu",
+      "dien.den_pha=mo_yeu"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=ac_quy_yeu_hoac_hong",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Ắc quy yếu hoặc đã xuống cấp",
+    "remedy": "Đo điện áp bình ắc quy (<12V cần sạc lại hoặc thay mới), vệ sinh cọc bình.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_02",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dien.den_pha=mo_yeu",
+      "dien.coi_xe=keu_yeu_hoac_khan"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.dien=dien_ap_he_thong_thap",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Điện áp nguồn một chiều 12V toàn hệ thống suy giảm",
+    "remedy": "Kiểm tra điện áp tĩnh bình ắc quy, tiếp xúc cọc bình và dòng nạp từ hệ thống sạc.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_03",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.de_may=khong_no",
+      "dien.den_pha=mo_yeu"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.dien=dien_ap_he_thong_thap",
+    "cf_rule": 0.80,
+    "diagnosis_name": "Điện áp nguồn một chiều 12V không đủ tải khởi động",
+    "remedy": "Đo sụt áp bình ắc quy khi bấm đề và kiểm tra tình trạng tích điện của ắc quy.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_04",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dien.den_dong_ho=tat_hoan_toan",
+      "dien.coi_va_xi_nhan=khong_hoat_dong"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.dien=mat_nguon_dien_tong",
+    "cf_rule": 0.90,
+    "diagnosis_name": "Mất hoàn toàn nguồn điện tổng sau ổ khóa",
+    "remedy": "Kiểm tra cầu chì chính, dây nguồn dương từ ắc quy lên ổ khóa và tiếp điểm ổ khóa.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R3_05",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.de_may=khong_no",
+      "khoi_dong.tieng_de=quay_khoe_khong_no"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.dien=mach_de_tot_nghi_danh_lua",
+    "cf_rule": 0.80,
+    "diagnosis_name": "Mạch mô-tơ đề hoạt động tốt, nghi ngờ mất/yếu lửa cao áp",
+    "remedy": "Kiểm tra tia lửa điện ở bugi, tẩu chụp cao áp, mobin sườn và IC đánh lửa.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_06",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.de_may=khong_no",
+      "khoi_dong.tieng_de=im_lang"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.khoi_dong=mach_dieu_khien_de_ho",
+    "cf_rule": 0.80,
+    "diagnosis_name": "Mạch điều khiển kích đề bị hở mạch",
+    "remedy": "Kiểm tra nút đề, công tắc an toàn (tay phanh, chân chống cạnh) và dây kích rơ-le đề.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_07",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 3,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dien=dien_ap_he_thong_thap",
+      "khoi_dong.de_may=khong_no"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=ac_quy_yeu_hoac_hong",
+    "cf_rule": 0.75,
+    "diagnosis_name": "Ắc quy yếu hoặc đã xuống cấp",
+    "remedy": "Đo điện áp bình ắc quy (<12V cần sạc lại hoặc thay mới), vệ sinh cọc bình.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_08",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dien=dien_ap_he_thong_thap",
+      "dien.ac_quy=nhanh_het_dien_sau_sac"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=hong_bo_sac_hoac_cuon_phat",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Hỏng bộ chỉnh lưu sạc (IC sạc) hoặc cuộn phát điện mâm lửa",
+    "remedy": "Đo điện áp sạc khi nổ máy (chuẩn 13.5V–14.5V); kiểm tra thông mạch cuộn phát và thay IC sạc nếu không nạp.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R3_09",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dien=dien_ap_he_thong_thap",
+      "dien.coc_binh=oxi_hoa_long_le"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=tiep_xuc_coc_binh_kem",
+    "cf_rule": 0.86,
+    "diagnosis_name": "Cọc bình ắc quy bị ô-xi hóa hoặc bắt ốc lỏng gây sụt áp",
+    "remedy": "Tháo hai đầu cọc bình chà sạch lớp muối ô-xi hóa, bôi mỡ bảo vệ cực điện và siết chặt ốc cọc bình.",
+    "urgency": "thap"
+  },
+  {
+    "rule_id": "R3_10",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dien=mat_nguon_dien_tong",
+      "dien.cau_chi_chinh=bi_dut"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=dut_cau_chi_tong",
+    "cf_rule": 0.92,
+    "diagnosis_name": "Đứt cầu chì chính bảo vệ mạch nguồn ắc quy",
+    "remedy": "Kiểm tra sơ bộ dây nguồn xem có chạm mát không, sau đó thay cầu chì mới đúng trị số Ampe (10A–15A).",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R3_11",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dien=mat_nguon_dien_tong",
+      "dien.o_khoa_dien=long_chap_chon"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=hong_o_khoa_dien",
+    "cf_rule": 0.87,
+    "diagnosis_name": "Mòn hoặc cháy tiếp điểm ổ khóa điện chính",
+    "remedy": "Kiểm tra giắc cắm sau ổ khóa, vệ sinh lá đồng tiếp điểm đáy ổ khóa hoặc thay bộ ổ khóa điện mới.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_12",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dien=mach_de_tot_nghi_danh_lua",
+      "dien.tia_lua_bugi=mat_tia_lua"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=hong_ic_danh_lua_hoac_mobin_suon",
+    "cf_rule": 0.90,
+    "diagnosis_name": "Hỏng IC đánh lửa (CDI/ECU) hoặc đứt cuộn mobin sườn cao áp",
+    "remedy": "Đo xung cuộn kích mâm lửa, đo điện trở sơ cấp/thứ cấp mobin sườn và thay thế IC hoặc mobin bị hỏng.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R3_13",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.khoi_dong=mach_dieu_khien_de_ho",
+      "khoi_dong.cong_tac_phanh_de=khong_an"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.khoi_dong=hong_cong_tac_phanh_de",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Hỏng công tắc đèn phanh kích đề trên tay phanh (xe tay ga)",
+    "remedy": "Thử bóp tay phanh bên còn lại để khởi động tạm; vệ sinh hoặc thay mới công tắc tay phanh bị hỏng.",
+    "urgency": "thap"
+  },
+  {
+    "rule_id": "R3_14",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.khoi_dong=mach_dieu_khien_de_ho",
+      "khoi_dong.chan_chong_canh=chua_gat_hoac_loi"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.khoi_dong=loi_cong_tac_chan_chong_canh",
+    "cf_rule": 0.90,
+    "diagnosis_name": "Chưa gạt hết chân chống cạnh hoặc kẹt/hỏng công tắc điện chân chống cạnh",
+    "remedy": "Gạt hẳn chân chống cạnh lên; nếu vẫn không đề được, kiểm tra dây dẫn và thay công tắc chân chống cạnh.",
+    "urgency": "thap"
+  },
+  {
+    "rule_id": "R3_15",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 3,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.khoi_dong=mach_dieu_khien_de_ho",
+      "khoi_dong.nut_de=chap_chon"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.khoi_dong=oxy_hoa_nut_bam_de",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Tiếp điểm nút bấm đề bị ô-xi hóa hoặc tiếp xúc kém",
+    "remedy": "Tháo cụm nút bấm đề vệ sinh lá đồng tiếp điểm bằng dung dịch chuyên dụng (Contact Cleaner) hoặc thay nút đề.",
+    "urgency": "thap"
+  },
+  {
+    "rule_id": "R3_16",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": [],
+    "if_any": [
+      "dien.mui_khet_khoi=co_xuat_hien",
+      "dien.cau_chi_chinh=dut_lai_ngay"
+    ],
+    "then": "nguyen_nhan.dien=chap_chay_ngan_mach_day_dien",
+    "cf_rule": 0.96,
+    "diagnosis_name": "Chập cháy ngắn mạch hệ thống dây điện (nguy cơ hỏa hoạn)",
+    "remedy": "TẮT KHÓA ĐIỆN NGAY LẬP TỨC, tháo cọc âm (-) ắc quy, tuyệt đối không nối tắt cầu chì bằng dây đồng và gọi kỹ thuật viên kiểm tra bó dây.",
+    "urgency": "khan_cap"
+  },
+  {
+    "rule_id": "R3_17",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": [
+      "dien.ac_quy=phong_nong_bat_thuong",
+      "dien.den_pha=sang_manh_khi_tang_ga_roi_chay"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=sac_qua_ap_gay_phong_ac_quy",
+    "cf_rule": 0.95,
+    "diagnosis_name": "Hỏng ổn áp IC sạc gây quá áp làm sôi/phồng nóng ắc quy nguy hiểm",
+    "remedy": "Tắt máy dừng vận hành ngay để tránh nổ bình hoặc rò axit, chờ ắc quy nguội rồi thay đồng bộ IC sạc ổn áp và bình ắc quy mới.",
+    "urgency": "khan_cap"
+  },
+  {
+    "rule_id": "R3_18",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.de_may=khong_no",
+      "khoi_dong.tieng_de=tach_tach"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.khoi_dong=mon_choi_than_hoac_hong_cu_de",
+    "cf_rule": 0.84,
+    "diagnosis_name": "Mòn hết chổi than mô-tơ đề hoặc kẹt/cháy củ đề",
+    "remedy": "Tháo mô-tơ đề vệ sinh bụi than ở cổ góp, thay cặp chổi than đề mới và kiểm tra bạc đạn/cuộn dây rô-to củ đề.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_19",
+    "vehicle_type": ["xe_so"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.tieng_de=tach_tach",
+      "khoi_dong.dap_chan=no_binh_thuong"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.khoi_dong=mon_choi_than_hoac_hong_cu_de",
+    "cf_rule": 0.80,
+    "diagnosis_name": "Mòn hết chổi than mô-tơ đề hoặc kẹt/cháy củ đề",
+    "remedy": "Tháo mô-tơ đề vệ sinh bụi than ở cổ góp, thay cặp chổi than đề mới và kiểm tra bạc đạn/cuộn dây rô-to củ đề.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_20",
+    "vehicle_type": ["xe_so"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.de_may=khong_no",
+      "khoi_dong.tieng_de=im_lang",
+      "khoi_dong.dap_chan=no_binh_thuong"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.khoi_dong=hong_ro_le_de",
+    "cf_rule": 0.82,
+    "diagnosis_name": "Hỏng rơ-le đề (cóc đề) hoặc đứt cuộn hút rơ-le đề",
+    "remedy": "Đo tín hiệu 12V cấp tới rơ-le đề khi nhấn nút đề; thay mới cóc đề nếu cuộn hút bị đứt hoặc tiếp điểm công suất bị cháy.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_21",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.de_may=khong_no",
+      "khoi_dong.tieng_de=quay_truot_khong_bam"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.khoi_dong=truot_bi_de_mot_chieu",
+    "cf_rule": 0.90,
+    "diagnosis_name": "Mòn hoặc vỡ khớp bi đề một chiều (bát đề)",
+    "remedy": "Tháo lốc máy bên mâm lửa kiểm tra lò xo, con lăn bi đề một chiều và thay bộ bát đề bị trượt.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_22",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.tieng_de=quay_khoe_khong_no",
+      "dien.tia_lua_bugi=yeu_chap_chon"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=hong_bugi_hoac_ro_dien_tau_bugi",
+    "cf_rule": 0.86,
+    "diagnosis_name": "Bugi mòn/bám muội hoặc rò điện tẩu chụp cao áp bugi",
+    "remedy": "Tháo bugi vệ sinh muội than, căn chỉnh khe hở đánh lửa (0.7–0.8mm), sấy khô hoặc thay mới tẩu chụp và bugi.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R3_23",
+    "vehicle_type": ["xe_so"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.dap_chan=khong_no",
+      "dien.tia_lua_bugi=mat_tia_lua"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=hong_ic_danh_lua_hoac_mobin_suon",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Hỏng IC đánh lửa (CDI/ECU) hoặc đứt cuộn mobin sườn cao áp",
+    "remedy": "Đo xung cuộn kích mâm lửa, đo điện trở sơ cấp/thứ cấp mobin sườn và thay thế IC hoặc mobin bị hỏng.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R3_24",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dien.smartkey=khong_nhan_tin_hieu",
+      "dien.den_dong_ho=tat_hoan_toan"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dien=het_pin_fob_hoac_loi_smartkey",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Hết pin chìa khóa thông minh FOB hoặc lỗi hộp điều khiển Smartkey (SCU)",
+    "remedy": "Thay pin CR2032 mới cho remote FOB, tránh khu vực nhiễu sóng mạnh hoặc nhập mã ID khẩn cấp để mở khóa xe.",
+    "urgency": "trung_binh"
+  }
+]

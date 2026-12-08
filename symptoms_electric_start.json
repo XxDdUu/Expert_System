@@ -1,0 +1,132 @@
+{
+  "khoi_dong.de_may=khong_no": {
+    "question": "Khi bấm nút đề, xe có không nổ máy được không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "khoi_dong.tieng_de=quay_yeu": {
+    "question": "Khi bấm đề, mô-tơ đề có quay yếu, rề rề rồi tắt dần không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "khoi_dong.tieng_de=im_lang": {
+    "question": "Khi bấm nút đề, xe có im lặng hoàn toàn (không nghe tiếng mô-tơ đề hay rơ-le) không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "khoi_dong.tieng_de=tach_tach": {
+    "question": "Khi bấm nút đề, bạn có nghe tiếng 'tạch tạch' ở rơ-le đề nhưng mô-tơ đề không quay không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "khoi_dong.tieng_de=quay_truot_khong_bam": {
+    "question": "Khi bấm đề, mô-tơ đề vẫn quay vù vù kèm tiếng trượt lạch cạch nhưng không kéo được trục máy không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "khoi_dong.tieng_de=quay_khoe_khong_no": {
+    "question": "Mô-tơ đề vẫn quay khỏe bình thường nhưng xe không bắt lửa nổ máy được phải không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "khoi_dong.nut_de=chap_chon": {
+    "question": "Nút bấm đề có bị chập chờn, phải ấn thật mạnh hoặc nhấp nhiều lần mới ăn điện không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "khoi_dong.dap_chan=no_binh_thuong": {
+    "question": "Khi dùng cần đạp chân (kick-start), xe vẫn nổ máy được bình thường phải không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so"]
+  },
+  "khoi_dong.dap_chan=khong_no": {
+    "question": "Khi dùng cần đạp chân, xe cũng hoàn toàn không nổ máy được phải không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_so"]
+  },
+  "khoi_dong.cong_tac_phanh_de=khong_an": {
+    "question": "Khi bóp tay phanh để đề trên xe tay ga, đèn phanh sau có không sáng và không đề được ở bên tay phanh đó không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "khoi_dong.chan_chong_canh=chua_gat_hoac_loi": {
+    "question": "Chân chống cạnh đang hạ hoặc đã gạt lên nhưng công tắc chân chống điện vẫn ngắt không cho đề phải không?",
+    "category": "khoi_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "dien.den_pha=mo_yeu": {
+    "question": "Đèn pha hoặc đèn đồng hồ có bị mờ yếu bất thường không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.den_dong_ho=tat_hoan_toan": {
+    "question": "Khi bật khóa điện sang vị trí ON, đèn mặt đồng hồ và toàn bộ đèn báo có tắt tối hoàn toàn không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.coi_xe=keu_yeu_hoac_khan": {
+    "question": "Tiếng còi xe có bị kêu nhỏ, rè hoặc khàn giọng bất thường không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.coi_va_xi_nhan=khong_hoat_dong": {
+    "question": "Cả còi xe và đèn xi-nhan đều mất tín hiệu hoàn toàn dù đã bật khóa điện phải không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.cau_chi_chinh=bi_dut": {
+    "question": "Kiểm tra hộp cầu chì gần bình ắc quy có thấy dây cầu chì chính bị đứt hoặc cháy đen không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.cau_chi_chinh=dut_lai_ngay": {
+    "question": "Sau khi thay cầu chì mới và vừa bật khóa điện, cầu chì có bị nổ/đứt lại ngay lập tức không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.mui_khet_khoi=co_xuat_hien": {
+    "question": "Xe có xuất hiện mùi khét nhựa cháy hoặc khói bốc ra từ khu vực bó dây điện/ổ khóa không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.ac_quy=phong_nong_bat_thuong": {
+    "question": "Vỏ bình ắc quy có dấu hiệu bị phồng rộp, sờ nóng rát bất thường hoặc bốc mùi axit nồng không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.coc_binh=oxi_hoa_long_le": {
+    "question": "Hai đầu cọc bình ắc quy có bị đóng bột muối ô-xi hóa trắng/xanh hoặc bắt ốc lỏng lẻo không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.den_pha=sang_manh_khi_tang_ga_roi_chay": {
+    "question": "Đèn pha có bỗng dưng sáng rực chói khi vặn ga lớn hoặc bóng đèn pha/hậu bị đứt bóng liên tục không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.ac_quy=nhanh_het_dien_sau_sac": {
+    "question": "Bình ắc quy vừa mới sạc đầy hoặc mới thay nhưng chỉ chạy 1–2 ngày là lại sụt áp hết điện không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.tia_lua_bugi=mat_tia_lua": {
+    "question": "Khi tháo tẩu bugi kiểm tra lúc đề/đạp máy, có bị mất hoàn toàn tia lửa điện cao áp không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.tia_lua_bugi=yeu_chap_chon": {
+    "question": "Tia lửa điện ở đầu bugi có màu đỏ mảnh, đánh lửa chập chờn hoặc xe dễ hụt lửa khi gặp mưa ẩm không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.o_khoa_dien=long_chap_chon": {
+    "question": "Ổ khóa điện chính có bị rơ lỏng, phải lắc nhẹ chìa khóa thì đèn đồng hồ mới chớp sáng lên không?",
+    "category": "dien",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dien.smartkey=khong_nhan_tin_hieu": {
+    "question": "Núm vặn khóa thông minh Smartkey không ấn/xoay mở được hoặc đèn báo chìa khóa nháy yếu không nhận FOB phải không?",
+    "category": "dien",
+    "vehicle_type": ["xe_tay_ga"]
+  }
+}

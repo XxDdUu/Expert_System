@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "BETA_01",
+    "description": "Người dùng chỉ nhập 2/3 triệu chứng ắc quy yếu (thiếu tiếng đề quay yếu) với độ chắc chắn thấp (0.5)",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "khoi_dong.de_may=khong_no": 0.9,
+      "dien.den_pha=mo_yeu": 0.5
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dien=ac_quy_yeu_hoac_hong",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "BETA_02",
+    "description": "Triệu chứng âm thanh đề mâu thuẫn: vừa khai tạch tạch rất rõ (0.9) và đạp nổ được (0.9), vừa nghi quay yếu nhẹ (0.3)",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "khoi_dong.de_may=khong_no": 0.95,
+      "khoi_dong.tieng_de=tach_tach": 0.9,
+      "khoi_dong.dap_chan=no_binh_thuong": 0.9,
+      "khoi_dong.tieng_de=quay_yeu": 0.3,
+      "dien.den_pha=mo_yeu": 0.3
+    },
+    "expected_top_diagnosis": "nguyen_nhan.khoi_dong=mon_choi_than_hoac_hong_cu_de",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "BETA_03",
+    "description": "Dữ liệu nhiễu nhiều triệu chứng điện yếu thông thường nhưng kèm mùi khét/khói dây điện khẩn cấp",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "dien.den_pha=mo_yeu": 0.7,
+      "dien.coi_xe=keu_yeu_hoac_khan": 0.6,
+      "khoi_dong.nut_de=chap_chon": 0.5,
+      "dien.mui_khet_khoi=co_xuat_hien": 0.9
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dien=chap_chay_ngan_mach_day_dien",
+    "expect_hard_alert": true
+  },
+  {
+    "case_id": "BETA_04",
+    "description": "Suy diễn 2 tầng trên xe tay ga khi thiếu dữ liệu kiểm tra rơ-le và mâu thuẫn giữa công tắc chân chống cạnh (0.85) với công tắc phanh đề (0.35)",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "khoi_dong.de_may=khong_no": 0.85,
+      "khoi_dong.tieng_de=im_lang": 0.8,
+      "khoi_dong.chan_chong_canh=chua_gat_hoac_loi": 0.85,
+      "khoi_dong.cong_tac_phanh_de=khong_an": 0.35
+    },
+    "expected_top_diagnosis": "nguyen_nhan.khoi_dong=loi_cong_tac_chan_chong_canh",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "BETA_05",
+    "description": "Xe số không đề được, im lặng nhưng đạp chân vẫn nổ bình thường, kèm nhiễu nút đề chập chờn (0.4) và ổ khóa hơi rơ (0.35)",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "khoi_dong.de_may=khong_no": 0.9,
+      "khoi_dong.tieng_de=im_lang": 0.85,
+      "khoi_dong.dap_chan=no_binh_thuong": 0.9,
+      "khoi_dong.nut_de=chap_chon": 0.4,
+      "dien.o_khoa_dien=long_chap_chon": 0.35
+    },
+    "expected_top_diagnosis": "nguyen_nhan.khoi_dong=hong_ro_le_de",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "BETA_06",
+    "description": "Mâu thuẫn quan sát tia lửa bugi: người dùng vừa báo mất tia lửa (0.8) vừa phân vân tia lửa yếu chập chờn (0.4)",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "khoi_dong.de_may=khong_no": 0.9,
+      "khoi_dong.tieng_de=quay_khoe_khong_no": 0.85,
+      "khoi_dong.dap_chan=khong_no": 0.9,
+      "dien.tia_lua_bugi=mat_tia_lua": 0.8,
+      "dien.tia_lua_bugi=yeu_chap_chon": 0.4
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dien=hong_ic_danh_lua_hoac_mobin_suon",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "BETA_07",
+    "description": "Cảnh báo cứng sạc quá áp gây phồng nóng bình ắc quy bất chấp nhiễu cọc bình ô-xi hóa và đèn mờ lúc garanti",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "dien.ac_quy=phong_nong_bat_thuong": 0.9,
+      "dien.den_pha=sang_manh_khi_tang_ga_roi_chay": 0.85,
+      "dien.coc_binh=oxi_hoa_long_le": 0.5,
+      "dien.den_pha=mo_yeu": 0.35
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dien=sac_qua_ap_gay_phong_ac_quy",
+    "expect_hard_alert": true
+  },
+  {
+    "case_id": "BETA_08",
+    "description": "Độ chắc chắn thấp đồng loạt (0.35–0.65) giữa hỏng bộ sạc/cuộn phát và tiếp xúc cọc bình kém qua luật 2 tầng",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "dien.den_pha=mo_yeu": 0.6,
+      "dien.coi_xe=keu_yeu_hoac_khan": 0.6,
+      "dien.ac_quy=nhanh_het_dien_sau_sac": 0.65,
+      "dien.coc_binh=oxi_hoa_long_le": 0.35
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dien=hong_bo_sac_hoac_cuon_phat",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "BETA_09",
+    "description": "Mất nguồn tổng kèm nhiễu đồng thời 3 hướng: cầu chì đứt rõ (0.85), ổ khóa hơi lỏng (0.4) và nghi ngờ Smartkey (0.3)",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "dien.den_dong_ho=tat_hoan_toan": 0.95,
+      "dien.coi_va_xi_nhan=khong_hoat_dong": 0.9,
+      "dien.cau_chi_chinh=bi_dut": 0.85,
+      "dien.o_khoa_dien=long_chap_chon": 0.4,
+      "dien.smartkey=khong_nhan_tin_hieu": 0.3
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dien=dut_cau_chi_tong",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "BETA_10",
+    "description": "Xung đột giữa đứt cầu chì thông thường và chạm chập nghiêm trọng làm nổ cầu chì mới ngay khi vừa thay",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "dien.den_dong_ho=tat_hoan_toan": 0.9,
+      "dien.coi_va_xi_nhan=khong_hoat_dong": 0.9,
+      "dien.cau_chi_chinh=bi_dut": 0.8,
+      "dien.cau_chi_chinh=dut_lai_ngay": 0.95
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dien=chap_chay_ngan_mach_day_dien",
+    "expect_hard_alert": true
+  }
+]
