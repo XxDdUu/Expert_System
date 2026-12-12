@@ -1,0 +1,476 @@
+[
+  {
+    "rule_id": "R2_01",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "truyen_dong.tang_toc=rung_dau",
+      "dong_co.tieng_dong=re_phan_noi"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.noi_truoc=mon_bi_noi_hoac_day_curoa",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Mòn bi nồi hoặc dây curoa (xe tay ga)",
+    "remedy": "Tháo kiểm tra bộ nồi trước, vệ sinh côn và thay bi nồi/dây curoa nếu nứt mòn.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_02",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "nhien_lieu.tieu_hao=hao_xang",
+      "dong_co.khoi_po=khoi_den"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.nhien_lieu=hoa_khi_qua_giau_xang",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Hỗn hợp hòa khí quá giàu xăng (dư nhiên liệu)",
+    "remedy": "Kiểm tra lọc gió, tỷ lệ xăng gió trên chế hòa khí hoặc lưu lượng phun của kim phun FI.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_03",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "nhien_lieu.len_ga=hut_ga_ngop_xang",
+      "dong_co.garanti=khong_deu_hay_tat"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.nhien_lieu=cap_nhien_lieu_khong_on_dinh",
+    "cf_rule": 0.82,
+    "diagnosis_name": "Hệ thống cấp nhiên liệu và hòa khí hoạt động không ổn định",
+    "remedy": "Kiểm tra kim phun/chế hòa khí, đường ống dẫn xăng, lưới lọc xăng và chất lượng nhiên liệu.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_04",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dong_co.khoi_po=khoi_trang",
+      "dong_co.dau_nhot=hao_hut_nhanh"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.dong_co=lot_dau_nhot_vao_buong_dot",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Dầu nhớt bôi trơn bị lọt vào buồng đốt",
+    "remedy": "Đo áp suất nén buồng đốt, kiểm tra phớt ghít xu-páp, xéc-măng và độ mòn xi-lanh.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_05",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dong_co.tieng_dong=keu_lach_cach",
+      "dong_co.cong_suat=yeu_i_may"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.dong_co=mon_co_khi_cum_dau_bo",
+    "cf_rule": 0.84,
+    "diagnosis_name": "Hao mòn cơ khí cụm đầu bò và cơ cấu phân phối khí",
+    "remedy": "Kiểm tra độ căng xích cam, tăng cam, khe hở xu-páp và cò mổ trên cụm đầu bò.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_06",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "truyen_dong.tang_toc=rung_dau",
+      "truyen_dong.gioi_han_tai=yeu_khi_cho_nang"
+    ],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.truyen_dong=truot_bo_noi_tay_ga",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Bộ nồi truyền động vô cấp CVT xe tay ga bị trượt kém bám",
+    "remedy": "Mở lốc nồi vệ sinh bụi bố côn, kiểm tra bố ba càng, chuông nồi sau và dây curoa.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_07",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.nhien_lieu=hoa_khi_qua_giau_xang",
+      "nhien_lieu.loc_gio=ban_nghet"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=tac_ban_loc_gio_dong_co",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Tắc bẩn lọc gió động cơ gây thiếu không khí và dư xăng",
+    "remedy": "Thay tấm lọc gió mới đúng chuẩn (hoặc vệ sinh với lọc mút), tránh xịt hơi mạnh làm rách lọc giấy tẩm dầu.",
+    "urgency": "thap"
+  },
+  {
+    "rule_id": "R2_08",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.nhien_lieu=hoa_khi_qua_giau_xang",
+      "nhien_lieu.mui=nong_mui_xang_song"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=sai_ty_le_hoa_khi_hoac_hong_kim_phun",
+    "cf_rule": 0.86,
+    "diagnosis_name": "Sai tỷ lệ hòa khí bình xăng con hoặc lỗi đái kim phun FI",
+    "remedy": "Căn chỉnh lại vít gió/vít xăng chế hòa khí; với xe FI cần kiểm tra độ kín kim phun và cảm biến oxy.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_09",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.nhien_lieu=cap_nhien_lieu_khong_on_dinh",
+      "nhien_lieu.kim_phun=tac_ban_lau_chua_ve_sinh"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=ban_kim_phun_hoac_hong_ga_fi",
+    "cf_rule": 0.87,
+    "diagnosis_name": "Bẩn tắc kim phun xăng điện tử (FI) và bám muội họng ga",
+    "remedy": "Súc rửa kim phun bằng máy siêu âm chuyên dụng, vệ sinh họng ga và van cầm chừng IACV.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_10",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dong_co=lot_dau_nhot_vao_buong_dot",
+      "dong_co.cong_suat=yeu_i_may"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dong_co=mon_xec_mang_hoac_xi_lanh",
+    "cf_rule": 0.9,
+    "diagnosis_name": "Mòn xéc-măng, xước lòng xi-lanh hoặc chai phớt ghít xu-páp",
+    "remedy": "Tháo đầu nòng kiểm tra piston, thay bộ xéc-măng/phớt ghít xu-páp, xoáy nòng hoặc thay cụm xi-lanh mới.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_11",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.dong_co=mon_co_khi_cum_dau_bo",
+      "dong_co.tieng_dong=go_nang_dau_bo"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dong_co=chung_xich_cam_hoac_ho_co_xu_pap",
+    "cf_rule": 0.86,
+    "diagnosis_name": "Chùng xích cam, yếu tăng cam hoặc khe hở cò xu-páp quá lớn",
+    "remedy": "Căn chỉnh lại khe hở nhiệt xu-páp theo thông số hãng, thay xích cam và bộ tăng cam nếu đã giãn mòn.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_12",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.truyen_dong=truot_bo_noi_tay_ga",
+      "truyen_dong.bo_ba_cang=truot_bo_khong_bam"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.noi_sau=mon_bo_ba_cang_hoac_chay_chuong_noi",
+    "cf_rule": 0.89,
+    "diagnosis_name": "Mòn chai bố ba càng hoặc cháy xước chuông nồi sau (xe tay ga)",
+    "remedy": "Vệ sinh bộ nồi sau, đánh nhám hoặc thay mới cụm bố ba càng, lò xo ba càng và chuông nồi nếu bị cháy tím/lõm.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_13",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "nhien_lieu.che_hoa_khi=tran_xang_du",
+      "nhien_lieu.mui=nong_mui_xang_song"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=ket_phao_xang_hoac_mon_pontu",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Kẹt phao xăng hoặc mòn đầu kim 3 cạnh (pontu) chế hòa khí",
+    "remedy": "Tháo vệ sinh chén xăng chế hòa khí, chỉnh mực phao xăng và thay bộ kim 3 cạnh (pontu) mới.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_14",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "nhien_lieu.bom_xang=ap_suat_yeu_chay_nong_tat",
+      "nhien_lieu.len_ga=hut_ga_ngop_xang"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=yeu_bom_xang_hoac_tac_loc_xang",
+    "cf_rule": 0.87,
+    "diagnosis_name": "Yếu mô-tơ bơm xăng hoặc tắc lưới lọc xăng trong bình",
+    "remedy": "Đo áp suất bơm xăng (chuẩn khoảng 2.5–3.0 kg/cm2), thay tấm lọc xăng hoặc cụm mô-tơ bơm xăng nếu áp suất tụt.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_15",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "nhien_lieu.chat_luong=xang_lan_nuoc_hoac_can",
+      "dong_co.garanti=khong_deu_hay_tat"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=nhien_lieu_lan_nuoc_hoac_tap_chat",
+    "cf_rule": 0.86,
+    "diagnosis_name": "Nhiên liệu bị lẫn nước hoặc cặn bẩn gây tắc mạch xăng",
+    "remedy": "Xả sạch toàn bộ xăng cũ trong bình và chén xăng, súc rửa bình xăng/lọc xăng và đổ lại xăng đạt chuẩn.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_16",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dong_co.ong_xa=no_bup_bup",
+      "nhien_lieu.len_ga=hut_ga_ngop_xang"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=ho_co_hut_hoac_ngheo_xang",
+    "cf_rule": 0.83,
+    "diagnosis_name": "Hở cổ hút gió, rách gioăng cổ pô hoặc hỗn hợp quá nghèo xăng",
+    "remedy": "Kiểm tra độ kín cổ cao su hút gió và gioăng cổ ống xả, vệ sinh gíc-lơ chính/kim phun và cân chỉnh hòa khí.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_17",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dong_co.nhiet_do=nong_bat_thuong",
+      "dong_co.dau_nhot=den_dac_hoac_co_mat_sat"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dong_co=dau_nhot_xuong_cap_hoac_yeu_bom_nhot",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Dầu nhớt động cơ xuống cấp quá hạn hoặc tắc lưới lọc/yếu bơm nhớt",
+    "remedy": "Xả bỏ nhớt cũ, vệ sinh lưới lọc dầu ly tâm, kiểm tra lưu lượng bơm nhớt lên đầu bò và thay nhớt đúng cấp độ nhớt.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_18",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "dong_co.tieng_dong=go_nang_dau_bo",
+      "dong_co.dau_nhot=den_dac_hoac_co_mat_sat"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dong_co=ro_bac_dan_bien_tay_den",
+    "cf_rule": 0.84,
+    "diagnosis_name": "Rơ bạc đạn trục khuỷu hoặc mòn ắc tay dên động cơ",
+    "remedy": "Hạn chế chạy tốc độ cao, đưa xe đến xưởng rã máy kiểm tra độ rơ tay dên, ép lại dên và thay bạc đạn trục khuỷu.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_19",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 3,
+    "hard_rule": false,
+    "if_all": [
+      "dong_co.khoi_dong_nguoi=kho_no_khi_lanh",
+      "dong_co.garanti=khong_deu_hay_tat"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dong_co=ho_xu_pap_hoac_tuot_ap_suat_nen",
+    "cf_rule": 0.8,
+    "diagnosis_name": "Kênh/hở xu-páp hoặc đóng muội than buồng đốt làm giảm áp suất nén",
+    "remedy": "Đo áp suất nén xi-lanh, vệ sinh muội than buồng đốt, rà lại mặt nấm xu-páp và chỉnh khe hở xu-páp chuẩn.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_20",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "truyen_dong.day_curoa=nut_hoac_keu_rit",
+      "dong_co.tieng_dong=re_phan_noi"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.truyen_dong=day_curoa_nut_dan_sap_dut",
+    "cf_rule": 0.9,
+    "diagnosis_name": "Dây curoa truyền động xe tay ga bị nứt rạn, giãn mòn sắp đứt",
+    "remedy": "Thay dây curoa chính hãng mới ngay (khuyến cáo định kỳ mỗi 20.000–25.000 km) để tránh đứt dây giữa đường.",
+    "urgency": "cao"
+  },
+  {
+    "rule_id": "R2_21",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "truyen_dong.bi_noi=mon_meo_toc_do_thap",
+      "dong_co.cong_suat=yeu_i_may"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.noi_truoc=mon_meo_bi_noi_va_kep_truot",
+    "cf_rule": 0.87,
+    "diagnosis_name": "Mòn vẹt/méo góc bộ bi nồi trước và lỏng kẹp trượt chén bi (xe tay ga)",
+    "remedy": "Thay đồng bộ 6 viên bi nồi đúng trọng lượng tiêu chuẩn cùng bộ 3 kẹp trượt và kiểm tra bề mặt puly trước.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_22",
+    "vehicle_type": ["xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "truyen_dong.lap_sau=hu_ren_khi_chay_nhanh"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.truyen_dong=mon_nhong_lap_hoac_het_dau_lap",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Mòn bộ bánh răng hộp số sau (nhông láp) hoặc khô/nhiễm nước dầu láp",
+    "remedy": "Xả kiểm tra dầu láp (thay mới nếu có màu trắng đục hoặc cạn), kiểm tra bạc đạn và thay bộ nhông láp nếu răng đã mòn rỗ.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_23",
+    "vehicle_type": ["xe_so"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "truyen_dong.con=truot_con",
+      "truyen_dong.gioi_han_tai=yeu_khi_cho_nang"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.con_so=mon_la_bo_noi_xe_so",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Mòn cháy các lá bố nồi hoặc yếu lò xo ép bộ ly hợp (xe số)",
+    "remedy": "Tháo lốc nồi kiểm tra chuông ba càng, thay bộ lá bố nồi/lá sắt và lò xo nồi mới, thay kèm nhớt máy đạt chuẩn JASO MA/MA2.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_24",
+    "vehicle_type": ["xe_so"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [],
+    "if_any": [
+      "truyen_dong.con_tay=kho_cat_hoac_dinh_con",
+      "truyen_dong.hop_so=vao_so_cung_hoac_nhay_so"
+    ],
+    "then": "nguyen_nhan.hop_so=sai_hanh_trinh_con_tay_hoac_mon_cang_cua_so",
+    "cf_rule": 0.86,
+    "diagnosis_name": "Sai hành trình cắt côn tay, cong càng cua hoặc mòn bánh răng hộp số (xe số)",
+    "remedy": "Căn chỉnh lại độ rơ tự do dây côn tay (10–20mm), kiểm tra nhớt máy; nếu vẫn nhảy số cần kiểm tra càng cua và heo số.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_25",
+    "vehicle_type": ["xe_so"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "truyen_dong.sen_tai=chung_keu_lach_cach"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.sen_tai=chung_hoac_mon_nhong_sen_dia",
+    "cf_rule": 0.89,
+    "diagnosis_name": "Sên tải bị chùng quá mức hoặc mòn nhọn bộ nhông sên dĩa (xe số)",
+    "remedy": "Tăng chỉnh độ võng sên tải về chuẩn 20–30mm và bôi trơn; nếu răng nhông dĩa đã mòn nhọn hoặc sên giãn không đều cần thay trọn bộ.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_26",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": [],
+    "if_any": [
+      "an_toan.phanh=mat_phanh",
+      "an_toan.phanh=bo_ket_phanh"
+    ],
+    "then": "nguyen_nhan.an_toan=su_co_he_thong_phanh_nguy_hiem",
+    "cf_rule": 1.0,
+    "diagnosis_name": "Mất phanh hoặc bó kẹt hệ thống phanh — Nguy cơ tai nạn cực cao",
+    "remedy": "NGỪNG LƯU THÔNG NGAY LẬP TỨC, không cố chạy tiếp; kiểm tra dầu phanh, xả gió, heo dầu, dây phanh và thay má phanh bị mòn/kẹt.",
+    "urgency": "khan_cap"
+  },
+  {
+    "rule_id": "R2_27",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": [
+      "an_toan.nhiet_do=qua_nhiet_ket_nuoc"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.an_toan=qua_nhiet_dong_co_ket_nuoc",
+    "cf_rule": 1.0,
+    "diagnosis_name": "Quá nhiệt động cơ / sôi hoặc cạn nước làm mát két nước",
+    "remedy": "Tấp lề tắt máy ngay lập tức, TUYỆT ĐỐI không mở nắp két nước khi máy đang nóng để tránh bỏng; chờ nguội hoàn toàn rồi kiểm tra nước mát, van hằng nhiệt và bơm nước.",
+    "urgency": "khan_cap"
+  },
+  {
+    "rule_id": "R2_28",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": [
+      "an_toan.dong_co=bo_may_ket_piston"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.an_toan=bo_may_lup_pe_dong_co",
+    "cf_rule": 1.0,
+    "diagnosis_name": "Bó máy / lúp-pê kẹt piston động cơ nghiêm trọng",
+    "remedy": "Tuyệt đối không cố đề hoặc đạp máy thêm để tránh gãy tay dên/vỡ lốc máy; gọi cứu hộ đưa xe tới xưởng rã máy kiểm tra nòng piston và hệ thống bôi trơn.",
+    "urgency": "khan_cap"
+  },
+  {
+    "rule_id": "R2_29",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": [
+      "an_toan.tay_ga=ket_cung_khong_hoi"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.an_toan=ket_day_ga_mat_kiem_soat_toc_do",
+    "cf_rule": 1.0,
+    "diagnosis_name": "Kẹt cứng dây ga không hồi — Nguy cơ mất kiểm soát tốc độ",
+    "remedy": "Tắt khóa điện khẩn cấp và bóp phanh dừng xe an toàn; không khởi động lại cho tới khi thay dây ga bị tưa kẹt hoặc xử lý kẹt quả ga/bướm ga.",
+    "urgency": "khan_cap"
+  },
+  {
+    "rule_id": "R2_30",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": [
+      "an_toan.ro_ri=chay_xang_duoi_gam"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.an_toan=ro_ri_nhien_lieu_nguy_hiem",
+    "cf_rule": 1.0,
+    "diagnosis_name": "Rò rỉ nhiên liệu — Nguy cơ cháy nổ cao",
+    "remedy": "Dừng xe ngay lập tức, tắt khóa điện, tránh xa nguồn lửa và đưa đi kiểm tra ống dẫn xăng.",
+    "urgency": "khan_cap"
+  }
+]

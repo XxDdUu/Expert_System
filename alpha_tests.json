@@ -1,0 +1,171 @@
+[
+  {
+    "case_id": "ALPHA_01",
+    "description": "Xe tay ga rung đầu khi tăng tốc kèm tiếng rè phần nồi",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "truyen_dong.tang_toc=rung_dau": 0.9,
+      "dong_co.tieng_dong=re_phan_noi": 0.8
+    },
+    "expected_top_diagnosis": "nguyen_nhan.noi_truoc=mon_bi_noi_hoac_day_curoa",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_02",
+    "description": "Luật 2 tầng (xe số): hao xăng, khói pô đen kèm lọc gió bám bụi nghẹt",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "nhien_lieu.tieu_hao=hao_xang": 0.9,
+      "dong_co.khoi_po=khoi_den": 0.85,
+      "nhien_lieu.loc_gio=ban_nghet": 0.9
+    },
+    "expected_top_diagnosis": "nguyen_nhan.nhien_lieu=tac_ban_loc_gio_dong_co",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_03",
+    "description": "Luật 2 tầng (xe tay ga): hao xăng, khói đen kèm mùi xăng sống nồng",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "nhien_lieu.tieu_hao=hao_xang": 0.9,
+      "dong_co.khoi_po=khoi_den": 0.9,
+      "nhien_lieu.mui=nong_mui_xang_song": 0.85
+    },
+    "expected_top_diagnosis": "nguyen_nhan.nhien_lieu=sai_ty_le_hoa_khi_hoac_hong_kim_phun",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_04",
+    "description": "Luật 2 tầng (xe tay ga FI): lên ga hụt hơi, garanti hay tắt và kim phun lâu chưa vệ sinh",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "nhien_lieu.len_ga=hut_ga_ngop_xang": 0.85,
+      "dong_co.garanti=khong_deu_hay_tat": 0.85,
+      "nhien_lieu.kim_phun=tac_ban_lau_chua_ve_sinh": 0.9
+    },
+    "expected_top_diagnosis": "nguyen_nhan.nhien_lieu=ban_kim_phun_hoac_hong_ga_fi",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_05",
+    "description": "Luật 2 tầng (xe số): ống xả ra khói trắng, hao nhớt nhanh và động cơ yếu ì",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "dong_co.khoi_po=khoi_trang": 0.95,
+      "dong_co.dau_nhot=hao_hut_nhanh": 0.9,
+      "dong_co.cong_suat=yeu_i_may": 0.85
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dong_co=mon_xec_mang_hoac_xi_lanh",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_06",
+    "description": "Luật 2 tầng (xe số): tiếng kêu lạch cạch khi lên ga, máy yếu kèm tiếng gõ nặng đầu bò",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "dong_co.tieng_dong=keu_lach_cach": 0.9,
+      "dong_co.cong_suat=yeu_i_may": 0.85,
+      "dong_co.tieng_dong=go_nang_dau_bo": 0.9
+    },
+    "expected_top_diagnosis": "nguyen_nhan.dong_co=chung_xich_cam_hoac_ho_co_xu_pap",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_07",
+    "description": "Luật 2 tầng (xe tay ga): rung đầu xuất phát, yếu khi chở nặng và trượt bố ba càng",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "truyen_dong.tang_toc=rung_dau": 0.9,
+      "truyen_dong.gioi_han_tai=yeu_khi_cho_nang": 0.85,
+      "truyen_dong.bo_ba_cang=truot_bo_khong_bam": 0.9
+    },
+    "expected_top_diagnosis": "nguyen_nhan.noi_sau=mon_bo_ba_cang_hoac_chay_chuong_noi",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_08",
+    "description": "Xe số bị trượt côn (tuột nồi) và hụt lực rõ rệt khi chở nặng hoặc leo dốc",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "truyen_dong.con=truot_con": 0.9,
+      "truyen_dong.gioi_han_tai=yeu_khi_cho_nang": 0.85
+    },
+    "expected_top_diagnosis": "nguyen_nhan.con_so=mon_la_bo_noi_xe_so",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_09",
+    "description": "Xe số bị chùng sên tải đập hộp xích kêu lạch cạch và mòn nhông sên dĩa",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "truyen_dong.sen_tai=chung_keu_lach_cach": 0.95
+    },
+    "expected_top_diagnosis": "nguyen_nhan.sen_tai=chung_hoac_mon_nhong_sen_dia",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_10",
+    "description": "Xe số côn tay khó cắt côn, dính côn kèm tình trạng vào số cứng hoặc nhảy số",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "truyen_dong.con_tay=kho_cat_hoac_dinh_con": 0.9,
+      "truyen_dong.hop_so=vao_so_cung_hoac_nhay_so": 0.8
+    },
+    "expected_top_diagnosis": "nguyen_nhan.hop_so=sai_hanh_trinh_con_tay_hoac_mon_cang_cua_so",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_11",
+    "description": "Xe tay ga có dây curoa nứt rạn phát tiếng rít trượt kèm tiếng rè phần nồi",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "truyen_dong.day_curoa=nut_hoac_keu_rit": 0.95,
+      "dong_co.tieng_dong=re_phan_noi": 0.85
+    },
+    "expected_top_diagnosis": "nguyen_nhan.truyen_dong=day_curoa_nut_dan_sap_dut",
+    "expect_hard_alert": false
+  },
+  {
+    "case_id": "ALPHA_12",
+    "description": "Hard Rule (xe số): rò rỉ xăng chảy dưới gầm kèm mùi xăng sống nồng nguy cơ cháy nổ",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "an_toan.ro_ri=chay_xang_duoi_gam": 1.0,
+      "nhien_lieu.mui=nong_mui_xang_song": 0.9
+    },
+    "expected_top_diagnosis": "nguyen_nhan.an_toan=ro_ri_nhien_lieu_nguy_hiem",
+    "expect_hard_alert": true
+  },
+  {
+    "case_id": "ALPHA_13",
+    "description": "Hard Rule (xe tay ga): bóp phanh hẫng sâu mất phanh đột ngột",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "an_toan.phanh=mat_phanh": 1.0
+    },
+    "expected_top_diagnosis": "nguyen_nhan.an_toan=su_co_he_thong_phanh_nguy_hiem",
+    "expect_hard_alert": true
+  },
+  {
+    "case_id": "ALPHA_14",
+    "description": "Hard Rule (xe tay ga): đèn báo nhiệt độ động cơ đỏ và sôi nước két nước làm mát",
+    "vehicle_type": "xe_tay_ga",
+    "facts": {
+      "an_toan.nhiet_do=qua_nhiet_ket_nuoc": 0.95,
+      "dong_co.nhiet_do=nong_bat_thuong": 0.9
+    },
+    "expected_top_diagnosis": "nguyen_nhan.an_toan=qua_nhiet_dong_co_ket_nuoc",
+    "expect_hard_alert": true
+  },
+  {
+    "case_id": "ALPHA_15",
+    "description": "Hard Rule (xe số): động cơ chết cứng giữa đường do bó máy kẹt piston",
+    "vehicle_type": "xe_so",
+    "facts": {
+      "an_toan.dong_co=bo_may_ket_piston": 1.0,
+      "dong_co.dau_nhot=den_dac_hoac_co_mat_sat": 0.8
+    },
+    "expected_top_diagnosis": "nguyen_nhan.an_toan=bo_may_lup_pe_dong_co",
+    "expect_hard_alert": true
+  }
+]

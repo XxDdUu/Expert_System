@@ -1,0 +1,182 @@
+{
+  "dong_co.tieng_dong=keu_lach_cach": {
+    "question": "Động cơ có phát ra tiếng kêu lạch cạch khi lên ga không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.tieng_dong=re_phan_noi": {
+    "question": "Khu vực lốc nồi xe tay ga có phát ra tiếng rè hoặc rào rào khi vận hành không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "dong_co.tieng_dong=go_nang_dau_bo": {
+    "question": "Đầu bò động cơ có phát ra tiếng gõ lốc cốc nặng, rõ hơn khi thốc ga không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.khoi_po=khoi_trang": {
+    "question": "Ống xả (pô) có xả ra khói màu trắng hoặc trắng xanh kèm mùi khét dầu nhớt không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.khoi_po=khoi_den": {
+    "question": "Ống xả (pô) có xả ra khói màu đen đậm và bám nhiều muội than ở miệng pô không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.cong_suat=yeu_i_may": {
+    "question": "Xe chạy có bị yếu máy, ì ạch, tăng tốc chậm và leo dốc kém hơn bình thường không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.garanti=khong_deu_hay_tat": {
+    "question": "Khi dừng đèn đỏ hoặc thả hết tay ga, động cơ có nổ garanti chập chờn rồi dễ tắt máy không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.dau_nhot=hao_hut_nhanh": {
+    "question": "Kiểm tra que thăm nhớt thấy mức dầu động cơ bị hao hụt nhanh bất thường dù mới thay không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.nhiet_do=nong_bat_thuong": {
+    "question": "Lốc máy có tỏa nhiệt nóng rát bất thường chỉ sau vài phút chạy quãng đường ngắn không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.ong_xa=no_bup_bup": {
+    "question": "Khi giảm ga đột ngột, ống xả (pô) có phát ra tiếng nổ lụp bụp bất thường không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.dau_nhot=den_dac_hoac_co_mat_sat": {
+    "question": "Dầu nhớt động cơ có bị đen đặc quánh, quá hạn thay hoặc có lẫn mạt kim loại không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "dong_co.khoi_dong_nguoi=kho_no_khi_lanh": {
+    "question": "Buổi sáng hoặc khi máy nguội, động cơ có khó giữ nổ đều và hay hụt máy khi mới chạy không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.tieu_hao=hao_xang": {
+    "question": "Xe có bị hao xăng bất thường so với mức tiêu thụ trước đây không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.mui=nong_mui_xang_song": {
+    "question": "Khi xe đang nổ máy hoặc vừa tắt máy, có ngửi thấy mùi xăng sống nồng nặc quanh động cơ/pô không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.len_ga=hut_ga_ngop_xang": {
+    "question": "Khi vặn ga tăng tốc đột ngột, xe có bị hụt hơi, khựng lại hoặc ngộp xăng suýt tắt máy không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.loc_gio=ban_nghet": {
+    "question": "Lọc gió động cơ đã lâu chưa vệ sinh/thay thế, bị bám dày bụi bẩn hoặc thấm dầu không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.che_hoa_khi=tran_xang_du": {
+    "question": "Bình xăng con (chế hòa khí) có dấu hiệu chảy rỉ xăng qua ống xả tràn hoặc bám ướt xăng bên ngoài không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.kim_phun=tac_ban_lau_chua_ve_sinh": {
+    "question": "Xe phun xăng điện tử (FI) đã chạy lâu (trên 15.000 km) mà chưa vệ sinh kim phun và họng ga phải không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.bom_xang=ap_suat_yeu_chay_nong_tat": {
+    "question": "Xe chạy nóng máy hoặc khi bình xăng còn ít có bị hụt xăng yếu dần rồi tắt máy, để nguội lại đi tiếp được không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "nhien_lieu.chat_luong=xang_lan_nuoc_hoac_can": {
+    "question": "Xe bắt đầu nổ giật cục, hụt máy ngay sau khi vừa đổ xăng ở cây xăng lạ hoặc để xe ngoài mưa lâu không?",
+    "category": "nhien_lieu",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "truyen_dong.tang_toc=rung_dau": {
+    "question": "Xe có bị rung giật phần đầu khi mới lên ga xuất phát không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "truyen_dong.day_curoa=nut_hoac_keu_rit": {
+    "question": "Khi tăng tốc trên xe tay ga, vùng nồi có tiếng rít trượt hoặc kiểm tra thấy dây curoa nứt rạn, chùng dão không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "truyen_dong.bo_ba_cang=truot_bo_khong_bam": {
+    "question": "Vặn ga lên cao vòng tua máy gầm lớn nhưng xe tay ga lăn bánh chậm, cảm giác bố ba càng trượt không bắt chuông không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "truyen_dong.lap_sau=hu_ren_khi_chay_nhanh": {
+    "question": "Khu vực bánh sau xe tay ga có phát ra tiếng hú o o rõ rệt khi chạy tốc độ trung bình–cao và khi nhả ga không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "truyen_dong.con=truot_con": {
+    "question": "Khi lên ga trên xe số, động cơ gào to vòng tua cao nhưng xe vọt rất chậm, cảm giác bị trượt côn (tuột nồi) không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_so"]
+  },
+  "truyen_dong.con_tay=kho_cat_hoac_dinh_con": {
+    "question": "Khi bóp hết tay côn và vào số trên xe côn tay, xe có bị giật chồm nhẹ hoặc rất khó trả về số N không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_so"]
+  },
+  "truyen_dong.hop_so=vao_so_cung_hoac_nhay_so": {
+    "question": "Khi đạp cần chuyển số trên xe số, có bị sượng cứng, kêu rắc lớn hoặc đang chạy tự trượt nhảy số không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_so"]
+  },
+  "truyen_dong.sen_tai=chung_keu_lach_cach": {
+    "question": "Sên tải (nhông sên dĩa) có bị chùng đập vào hộp xích kêu lạch cạch, mòn nhọn răng hoặc chạy bị giật khực không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_so"]
+  },
+  "truyen_dong.bi_noi=mon_meo_toc_do_thap": {
+    "question": "Xe tay ga chạy ở tốc độ cao bị gào máy, vận tốc tối đa giảm rõ và có tiếng lộc cộc từ cụm bi nồi trước không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  },
+  "truyen_dong.gioi_han_tai=yeu_khi_cho_nang": {
+    "question": "Khi chở nặng hoặc leo dốc cao, xe bị hụt lực rõ rệt dù động cơ vẫn gầm lớn phải không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "an_toan.ro_ri=chay_xang_duoi_gam": {
+    "question": "Có thấy xăng chảy giọt hoặc loang ướt rõ rệt dưới gầm xe kèm mùi xăng nồng không?",
+    "category": "an_toan",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "an_toan.phanh=mat_phanh": {
+    "question": "Bóp tay phanh hoặc đạp chân phanh bị hẫng sâu mà xe không giảm tốc (mất phanh) phải không?",
+    "category": "an_toan",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "an_toan.phanh=bo_ket_phanh": {
+    "question": "Bánh xe bị bó cứng phanh không quay tự do, đĩa hoặc đùm phanh nóng rực bốc khói khét khi chạy không?",
+    "category": "an_toan",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "an_toan.nhiet_do=qua_nhiet_ket_nuoc": {
+    "question": "Đèn báo nhiệt độ động cơ bật đỏ, két nước sôi trào hơi nóng hoặc kim nhiệt vọt vào vùng đỏ nguy hiểm không?",
+    "category": "an_toan",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "an_toan.dong_co=bo_may_ket_piston": {
+    "question": "Động cơ bỗng dưng chết cứng đột ngột giữa đường và không thể quay được trục máy (bó máy/kẹt piston) phải không?",
+    "category": "an_toan",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "an_toan.tay_ga=ket_cung_khong_hoi": {
+    "question": "Tay ga bị kẹt cứng ở mức ga lớn, thả tay ra nhưng ống ga không tự hồi về garanti khiến xe lao vọt nguy hiểm không?",
+    "category": "an_toan",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  }
+}
