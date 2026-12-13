@@ -20,10 +20,15 @@ import sys
 from typing import Any
 from urllib.parse import urlparse
 
-from backward_engine import get_missing_questions
-from cf_engine import cf_and, cf_or, combine_cf, is_converged, propagate_cf
-from kb_validator import validate_kb
-
+from engine.backward_engine import get_missing_questions
+from engine.cf_engine import (
+    cf_and,
+    cf_or,
+    combine_cf,
+    is_converged,
+    propagate_cf
+)
+from engine.kb_validator import validate_kb
 BASE_DIR = Path(__file__).resolve().parent
 
 RULE_FILES = [
