@@ -11,10 +11,15 @@ Verifies:
 import json
 from pathlib import Path
 import re
+import sys
 import unittest
 
-from backward_engine import get_missing_questions
-from cf_engine import (
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from engine.backward_engine import get_missing_questions
+from engine.cf_engine import (
     cf_and,
     cf_not,
     cf_or,
@@ -23,7 +28,7 @@ from cf_engine import (
     propagate_cf,
 )
 
-BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = PROJECT_ROOT / "data"
 
 
 class TestCFEnginePrimitives(unittest.TestCase):
@@ -321,11 +326,11 @@ class TestDatasetsAndBetaScenarios(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls) -> None:
-        with (BASE_DIR / "symptoms_electric_start.json").open(encoding="utf-8") as f:
+        with (DATA_DIR / "symptoms_electric_start.json").open(encoding="utf-8") as f:
             cls.symptoms: dict = json.load(f)
-        with (BASE_DIR / "kb_electric_start.json").open(encoding="utf-8") as f:
+        with (DATA_DIR / "kb_electric_start.json").open(encoding="utf-8") as f:
             cls.rules: list[dict] = json.load(f)
-        with (BASE_DIR / "beta_tests.json").open(encoding="utf-8") as f:
+        with (DATA_DIR / "beta_tests.json").open(encoding="utf-8") as f:
             cls.beta_tests: list[dict] = json.load(f)
 
     def test_json_conventions_and_partition_constraints(self) -> None:

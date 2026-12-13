@@ -312,14 +312,23 @@ def validate_kb(rule_files: list[str], symptom_files: list[str]) -> list[str]:
 
 
 def main() -> int:
-    """Run validation on the default Member 2 KB and symptom files."""
-    base_dir = Path(__file__).resolve().parent
-    default_rule_files = [str(base_dir / "kb_engine_fuel.json")]
-    default_symptom_files = [str(base_dir / "symptoms_engine_fuel.json")]
+    """Run validation on the merged Knowledge Base and symptom files in `data/`."""
+    data_dir = Path(__file__).resolve().parent.parent / "data"
+    default_rule_files = [
+        str(data_dir / "kb_engine_fuel.json"),
+        str(data_dir / "kb_electric_start.json"),
+    ]
+    default_symptom_files = [
+        str(data_dir / "symptoms_engine_fuel.json"),
+        str(data_dir / "symptoms_electric_start.json"),
+    ]
 
     errors = validate_kb(default_rule_files, default_symptom_files)
     if not errors:
-        print("OK: Kiểm chuẩn hoàn tất — 0 lỗi (kb_engine_fuel.json & symptoms_engine_fuel.json hợp lệ).")
+        print(
+            "OK: Kiểm chuẩn hoàn tất — 0 lỗi "
+            "(đã gộp kb_engine_fuel.json + kb_electric_start.json và 2 tệp triệu chứng)."
+        )
         return 0
 
     print(f"PHÁT HIỆN {len(errors)} LỖI TRONG CƠ SỞ TRI THỨC:")
