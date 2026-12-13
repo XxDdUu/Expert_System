@@ -156,6 +156,18 @@ def _init_session_state(symptoms: dict[str, dict]) -> None:
         st.session_state.loaded_case_notice = None
     if "kb_add_notice" not in st.session_state:
         st.session_state.kb_add_notice = None
+    if "pending_widget_sync" not in st.session_state:
+        st.session_state.pending_widget_sync = False
+
+    if st.session_state.pending_widget_sync:
+        for code in symptoms:
+            st.session_state[f"chk_{code}"] = code in st.session_state.selected_facts
+            st.session_state[f"cf_{code}"] = float(
+                st.session_state.selected_facts.get(code, 1.0)
+            )
+            st.session_state.pop(f"bw_{code}", None)
+        st.session_state.pending_widget_sync = False
+        return
 
     for code in symptoms:
         chk_key = f"chk_{code}"
@@ -174,18 +186,9 @@ def _apply_facts_to_state(
     rules: list[dict],
     notice: str | None = None,
 ) -> None:
-    """Populate vehicle_type + facts into session state, sync widgets, and run diagnosis."""
+    """Queue widget state sync for the next rerun and update diagnosis state."""
     st.session_state.vehicle_type = vehicle_type
     st.session_state.selected_facts = {k: float(v) for k, v in facts.items()}
-    for key in list(st.session_state.keys()):
-        if key.startswith("chk_"):
-            code = key[4:]
-            st.session_state[key] = code in st.session_state.selected_facts
-        elif key.startswith("cf_"):
-            code = key[3:]
-            st.session_state[key] = float(
-                st.session_state.selected_facts.get(code, 1.0)
-            )
     st.session_state.diagnosis_result = (
         run_forward_chaining(vehicle_type, st.session_state.selected_facts, rules)
         if st.session_state.selected_facts
@@ -193,6 +196,7 @@ def _apply_facts_to_state(
     )
     st.session_state.show_backward = False
     st.session_state.loaded_case_notice = notice
+    st.session_state.pending_widget_sync = True
 
 
 def _sync_symptom_widgets(symptoms: dict[str, dict], vehicle_type: str) -> None:
@@ -902,7 +906,7 @@ def _render_validation_tab(rules: list[dict], target_labels: dict[str, str]) -> 
                 rules,
                 notice=f"Đã nạp {chosen['case_id']} từ Tab Kiểm định. Chuyển sang Tab Chẩn đoán để xem chi tiết.",
             )
-            st.success(f"Đã nạp {chosen_id} sang Tab Chẩn đoán.")
+            st.rerun()
 
 
 def main() -> None:
