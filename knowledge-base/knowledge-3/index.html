@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB 3: Multi-Pass Forward Chaining &amp; Conflict Resolution</title>
+  <link rel="stylesheet" href="../assets/katex/katex.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="kb3">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" data-i18n="common.menu">Menu</button>
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark">KB</span>
+        <span data-i18n="common.brand">Expert System Knowledge Base</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="page-search" type="text" placeholder="Search KB 3..." data-i18n-placeholder="common.search_placeholder" autocomplete="off" />
+        <span id="search-count" class="search-count"></span>
+        <div id="search-results" class="search-results-panel"></div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-set-lang="vi">VI</button>
+        <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_directory_grp">Directory</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../index.html" data-i18n="common.nav_all_kbs">&larr; All Knowledge Bases</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_kb_grp">Knowledge Bases</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../knowledge-1/index.html" data-i18n="common.nav_kb1">KB 1: OAV Representation &amp; Frames</a></li>
+          <li><a href="../knowledge-2/index.html" data-i18n="common.nav_kb2">KB 2: Stanford Certainty Factors</a></li>
+          <li>
+            <a href="../knowledge-3/index.html" class="active" data-i18n="common.nav_kb3">KB 3: Forward Chaining &amp; Conflict Resolution</a>
+            <ul class="sidebar-sublinks">
+              <li><a href="#data-driven" data-i18n="sub_1">Data-Driven Inference</a></li>
+              <li><a href="#conflict-resolution" data-i18n="sub_2">3-Tier Conflict Resolution</a></li>
+              <li><a href="#premise-eval" data-i18n="sub_3">Premise &amp; Negation Evaluation</a></li>
+              <li><a href="#multi-pass" data-i18n="sub_4">Multi-Pass Loop &amp; No Double-Counting</a></li>
+              <li><a href="#hard-alerts" data-i18n="sub_5">Hard Rule Escalation</a></li>
+              <li><a href="#interactive-lab" data-i18n="sub_6">Interactive Forward Simulator</a></li>
+              <li><a href="#checkpoint" data-i18n="sub_7">Knowledge Checkpoint</a></li>
+            </ul>
+          </li>
+          <li><a href="../knowledge-4/index.html" data-i18n="common.nav_kb4">KB 4: Backward Chaining (DFS)</a></li>
+          <li><a href="../knowledge-5/index.html" data-i18n="common.nav_kb5">KB 5: KB Validation &amp; Evaluation</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="common.breadcrumb_dir">Directory</a>
+          <span class="sep">/</span>
+          <span data-i18n="bc_curr">KB 3: Multi-Pass Forward Chaining &amp; 3-Tier Conflict Resolution</span>
+        </nav>
+
+        <header class="page-header">
+          <span class="kb-kicker" data-i18n="kicker">KNOWLEDGE BASE 3 &middot; INFERENCE CORE</span>
+          <h1 data-i18n="title">Multi-Pass Forward Chaining &amp; 3-Tier Conflict Resolution</h1>
+          <p class="page-lead" data-i18n="lead">
+            How <code>engine/forward_engine.py</code> turns rider symptoms into ranked diagnoses through vehicle frame filtering, deterministic 3-tier conflict sorting, multi-pass propagation, and idempotent evidence combination.
+          </p>
+          <div class="source-pills">
+            <span class="source-pill">engine/forward_engine.py</span>
+            <span class="source-pill">engine/cf_engine.py</span>
+            <span class="source-pill">app.py</span>
+          </div>
+        </header>
+
+        <h2 id="data-driven" data-i18n="h2_1">1. Why Data-Driven Forward Chaining?</h2>
+        <p data-i18n="p1_1">
+          When a rider opens the diagnostic app, they already know several observable facts (e.g., <em>"fuel consumption is high"</em>, <em>"black exhaust smoke"</em>, <em>"clogged air filter"</em>) and want the system to infer all plausible faults—especially life-safety emergencies like fuel leaks or brake failure—without guessing a diagnosis hypothesis first.
+        </p>
+        <p data-i18n="p1_2">
+          <strong>Forward chaining</strong> is <em>data-driven</em>: it starts from observed facts in <code>working_memory</code>, repeatedly evaluates all matching rules, writes new intermediate or final conclusions back into <code>working_memory</code>, and stops when no more meaningful certainty updates occur.
+        </p>
+
+        <h2 id="conflict-resolution" data-i18n="h2_2">2. Three-Tier Conflict Resolution Strategy</h2>
+        <p data-i18n="p2_1">
+          In any pass, multiple rules may match simultaneously. Rather than firing rules in arbitrary JSON file order, <code>engine/forward_engine.py</code> sorts the frame-filtered rules using <code>_conflict_sort_key(rule)</code>:
+        </p>
+        <div class="math-block" data-tex="\text{key}(r) = \big(\text{is\_hard},\; \text{priority},\; -\text{cond\_count},\; -|\text{cf\_rule}|\big)"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_tier">Tier</th>
+                <th data-i18n="th_field">Sort Field</th>
+                <th data-i18n="th_ord">Order</th>
+                <th data-i18n="th_rat">Engineering Rationale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tier 1</td>
+                <td data-i18n="t1_f"><code>hard_rule</code> (<code>0</code> if <code>True</code> else <code>1</code>)</td>
+                <td data-i18n="t1_o">Safety rules first</td>
+                <td data-i18n="t1_r">Emergency hazards (fuel leak, brake loss, overheating, piston seizure, stuck throttle, electrical short, battery overcharge) appear first in execution traces and alerts.</td>
+              </tr>
+              <tr>
+                <td>Tier 2</td>
+                <td data-i18n="t2_f"><code>priority</code> (e.g., <code>1 &gt; 2 &gt; 3</code>)</td>
+                <td data-i18n="t2_o">Ascending integer</td>
+                <td data-i18n="t2_r">Explicit domain importance set by knowledge engineers.</td>
+              </tr>
+              <tr>
+                <td>Tier 3</td>
+                <td data-i18n="t3_f"><code>-cond_count</code>, then <code>-|cf_rule|</code></td>
+                <td data-i18n="t3_o">Most specific, highest CF first</td>
+                <td data-i18n="t3_r">Longest-matching rule handles specific multi-symptom cases before generic fallback rules.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>engine/forward_engine.py — _conflict_sort_key()</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code data-lang="python">def _conflict_sort_key(rule: dict[str, Any]) -> tuple[int, int, int, float]:
+    """Return 3-tier conflict resolution sort key for a rule."""
+    is_hard = 0 if rule.get("hard_rule") is True else 1
+    priority = int(rule.get("priority", 999))
+    cond_count = len(rule.get("if_all") or []) + len(rule.get("if_any") or [])
+    abs_cf = abs(float(rule.get("cf_rule", 0.0)))
+    return (is_hard, priority, -cond_count, -abs_cf)</code></pre>
+        </div>
+
+        <h2 id="premise-eval" data-i18n="h2_3">3. Premise Evaluation &amp; <code>!</code> Negation Prefix</h2>
+        <p data-i18n="p3_1">
+          <code>_evaluate_rule_premise(rule, working_memory)</code> supports three structural forms plus optional <code>!</code> negation prefixing via <code>_resolve_fact_value()</code>:
+        </p>
+        <ul>
+          <li data-i18n="li3_1"><strong>Pure Conjunctive (<code>if_all</code> only):</strong> Every condition must exist in <code>working_memory</code> with resolved value <span class="math-inline" data-tex="&gt; 0.0"></span>. Returns <code>cf_and(vals)</code>.</li>
+          <li data-i18n="li3_2"><strong>Pure Disjunctive (<code>if_any</code> only):</strong> At least one condition must resolve <span class="math-inline" data-tex="&gt; 0.0"></span>; missing conditions default to <code>0.0</code>. Returns <code>cf_or(vals)</code>.</li>
+          <li data-i18n="li3_3"><strong>Hybrid (<code>if_all</code> and <code>if_any</code>):</strong> All <code>if_all</code> conditions must be positive AND at least one <code>if_any</code> condition must be positive. Returns <code>cf_and([cf_and(all_vals), cf_or(any_vals)])</code>.</li>
+          <li data-i18n="li3_4"><strong><code>!</code> Negation:</strong> If condition starts with <code>!</code> and the base key is present with value <span class="math-inline" data-tex="v"></span>, <code>_resolve_fact_value</code> returns <code>cf_not(v) = -v</code>. Thus a strongly denied symptom (<span class="math-inline" data-tex="-0.8"></span>) becomes <span class="math-inline" data-tex="+0.8"></span>!</li>
+        </ul>
+
+        <h2 id="multi-pass" data-i18n="h2_4">4. Multi-Pass Loop &amp; Preventing Double-Counting</h2>
+        <p data-i18n="p4_1">
+          Why is a single pass insufficient? Because Tier-2 rules (like <code>R2_07</code> or <code>R3_07</code>) depend on <code>ket_luan_trung_gian.*</code> facts produced by Tier-1 rules (like <code>R2_02</code> or <code>R3_03</code>). If a Tier-2 rule appears earlier in the sorted list than its Tier-1 producer, it only matches on <strong>Iteration 2</strong>.
+        </p>
+
+        <figure class="diagram-card">
+          <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-pass forward chaining loop">
+            <rect x="0" y="0" width="820" height="190" fill="#ffffff" rx="8" />
+            <rect x="18" y="64" width="145" height="62" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="30" y="90" font-family="sans-serif" font-size="12" font-weight="700" fill="#0f172a">1. Filter &amp; Sort</text>
+            <text x="30" y="108" font-family="monospace" font-size="10" fill="#475569">vehicle_type + 3-tier</text>
+
+            <rect x="198" y="54" width="185" height="82" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5" />
+            <text x="210" y="79" font-family="sans-serif" font-size="12" font-weight="700" fill="#0369a1">2. Evaluate &amp; Propagate</text>
+            <text x="210" y="98" font-family="monospace" font-size="10" fill="#0f172a">Skip if last_rule_inferred</text>
+            <text x="210" y="114" font-family="monospace" font-size="10" fill="#0f172a">[rule_id] == cf_inferred</text>
+
+            <rect x="418" y="54" width="195" height="82" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+            <text x="430" y="79" font-family="sans-serif" font-size="12" font-weight="700" fill="#15803d">3. Recompute Target CF</text>
+            <text x="430" y="98" font-family="monospace" font-size="10" fill="#0f172a">base_facts[t] + combine</text>
+            <text x="430" y="114" font-family="monospace" font-size="10" fill="#0f172a">rule_contributions[t][*]</text>
+
+            <rect x="648" y="64" width="152" height="62" rx="8" fill="#fef3c7" stroke="#b45309" />
+            <text x="660" y="90" font-family="sans-serif" font-size="12" font-weight="700" fill="#b45309">4. Convergence</text>
+            <text x="660" y="108" font-family="monospace" font-size="10" fill="#0f172a">empty or is_converged</text>
+
+            <path d="M 163 95 L 196 95" stroke="#0369a1" stroke-width="1.5" fill="none" />
+            <path d="M 383 95 L 416 95" stroke="#0369a1" stroke-width="1.5" fill="none" />
+            <path d="M 613 95 L 646 95" stroke="#0369a1" stroke-width="1.5" fill="none" />
+            <path d="M 724 126 L 724 162 L 290 162 L 290 138" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 3" fill="none" />
+            <text x="435" y="155" font-family="sans-serif" font-size="10.5" fill="#b45309">Next Iteration (up to max_iter=3)</text>
+          </svg>
+          <figcaption class="diagram-caption" data-i18n="fig3_cap">
+            How <code>run_forward_chaining()</code> guards against double-counting the same rule across iterations.
+          </figcaption>
+        </figure>
+
+        <div class="callout tip">
+          <div class="callout-title" data-i18n="co_rc_title">Crucial Engineering Detail: Why <code>rule_contributions</code> Exists</div>
+          <p data-i18n="co_rc_body">
+            Suppose <code>R2_01</code> fires on Iteration 1 with <code>0.68</code>. On Iteration 2, its premises haven't changed. Without tracking <code>last_rule_inferred[rule_id]</code> and storing per-rule values in <code>rule_contributions[target][rule_id]</code>, combining <code>0.68</code> with <code>0.68</code> on Pass 2 would wrongly boost the score to <code>0.8976</code>! Instead, <code>forward_engine.py</code> skips unchanged rules and always recomputes <code>working_memory[target]</code> cleanly from <code>base_facts.get(target)</code> plus each contributing rule's latest output.
+          </p>
+        </div>
+
+        <h2 id="hard-alerts" data-i18n="h2_5">5. Hard Rule Escalation &amp; Output Structure</h2>
+        <p data-i18n="p5_1">
+          Notice a subtle detail at lines 264–269 of <code>engine/forward_engine.py</code>: after the loop converges, <code>hard_alerts</code> refreshes each triggered hard rule's <code>cf</code> from final <code>working_memory[alert["code"]]</code> so that if another rule also supported the same safety target later, the banner shows the final combined certainty.
+        </p>
+        <p data-i18n="p5_2">
+          Finally, <code>diagnoses</code> are sorted by <code>(-d["cf"], 0 if d["hard_rule"] else 1, d["priority"])</code>, while <code>hard_alerts</code> are returned separately so <code>app.py</code> can display an unmissable red emergency banner at the very top of the diagnosis screen whenever <code>result["hard_alert"]</code> is <code>True</code>.
+        </p>
+
+        <h2 id="interactive-lab" data-i18n="h2_6">6. Interactive Multi-Pass Forward Chaining Simulator</h2>
+        <div id="lab-kb3" class="lab-panel">
+          <div class="lab-header">
+            <h3 data-i18n="lab_title">Trace 3-Tier Conflict Resolution &amp; Multi-Pass CF Propagation</h3>
+            <span class="lab-tag" data-i18n="common.lab_badge">INTERACTIVE LAB</span>
+          </div>
+          <div class="lab-controls">
+            <label>
+              <span data-i18n="lbl_sc">Scenario:</span>
+              <select id="kb3-scenario">
+                <option value="BETA_02" data-i18n="opt_b02">BETA_02 — Contradictory starter symptoms (xe_so)</option>
+                <option value="ALPHA_02" data-i18n="opt_a02">ALPHA_02 — Two-tier fuel chain R2_02 -> R2_07 (xe_so)</option>
+                <option value="ALPHA_12" data-i18n="opt_a12">ALPHA_12 — Emergency Hard Rule R2_30 + fuel symptoms</option>
+              </select>
+            </label>
+            <button id="kb3-run" class="lab-btn" type="button" data-i18n="btn_run">Run Forward Engine</button>
+          </div>
+          <div id="kb3-output" class="lab-output"></div>
+        </div>
+
+        <h2 id="checkpoint" data-i18n="h2_7">7. Knowledge Checkpoint</h2>
+        <div class="quiz-panel">
+          <div class="lab-header">
+            <h3 data-i18n="quiz_title">Quick Quiz — Forward Chaining</h3>
+            <span class="lab-tag" data-i18n="common.checkpoint_badge">CHECKPOINT</span>
+          </div>
+
+          <div class="quiz-question" data-answer="1">
+            <p class="q-title" data-i18n="q1_t">1. Between two non-hard rules with the same <code>priority = 2</code>, which one sorts earlier in <code>_conflict_sort_key</code>?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q1_a">A. The rule appearing earlier in JSON file order.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_b">B. The rule with more conditions (<code>-cond_count</code>), breaking ties by larger <code>|cf_rule|</code>.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_c">C. Always the rule with the smaller <code>cf_rule</code>.</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q1_fb">Correct: Tier 3 of <code>_conflict_sort_key</code> sorts by <code>-cond_count</code> (longest-matching specificity) then <code>-abs(cf_rule)</code>.</div>
+          </div>
+
+          <div class="quiz-question" data-answer="0">
+            <p class="q-title" data-i18n="q2_t">2. How does <code>run_forward_chaining</code> guarantee a rule does not compound its own CF across iterations when its premises stay constant?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q2_a">A. It checks <code>last_rule_inferred[rule_id] == cf_inferred</code> and recomputes target CF from <code>rule_contributions[target]</code>.</button>
+              <button class="quiz-option" type="button" data-i18n="q2_b">B. It deletes every rule from memory after firing once.</button>
+              <button class="quiz-option" type="button" data-i18n="q2_c">C. It restricts forward chaining to 1 iteration.</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q2_fb">Correct: Deleting rules permanently would break cyclic updates; instead, <code>last_rule_inferred</code> skips unchanged firings and <code>rule_contributions</code> stores each rule's latest value.</div>
+          </div>
+        </div>
+
+        <nav class="doc-pager" aria-label="Knowledge Base pagination">
+          <a href="../knowledge-2/index.html" class="pager-link">
+            <span class="pager-dir" data-i18n="common.pager_prev">&larr; Previous</span>
+            <span class="pager-title" data-i18n="prev_title">KB 2: Stanford Certainty Factors</span>
+          </a>
+          <a href="../knowledge-4/index.html" class="pager-link next">
+            <span class="pager-dir" data-i18n="common.pager_next">Next &rarr;</span>
+            <span class="pager-title" data-i18n="next_title">KB 4: Backward Chaining (DFS)</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title" data-i18n="common.toc_title">On this page</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="../assets/katex/katex.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/interactives.js"></script>
+</body>
+</html>

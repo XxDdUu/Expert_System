@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB 5: KB Validation, Cycle Detection &amp; Alpha/Beta Evaluation</title>
+  <link rel="stylesheet" href="../assets/katex/katex.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="kb5">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" data-i18n="common.menu">Menu</button>
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark">KB</span>
+        <span data-i18n="common.brand">Expert System Knowledge Base</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="page-search" type="text" placeholder="Search KB 5..." data-i18n-placeholder="common.search_placeholder" autocomplete="off" />
+        <span id="search-count" class="search-count"></span>
+        <div id="search-results" class="search-results-panel"></div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-set-lang="vi">VI</button>
+        <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_directory_grp">Directory</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../index.html" data-i18n="common.nav_all_kbs">&larr; All Knowledge Bases</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_kb_grp">Knowledge Bases</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../knowledge-1/index.html" data-i18n="common.nav_kb1">KB 1: OAV Representation &amp; Frames</a></li>
+          <li><a href="../knowledge-2/index.html" data-i18n="common.nav_kb2">KB 2: Stanford Certainty Factors</a></li>
+          <li><a href="../knowledge-3/index.html" data-i18n="common.nav_kb3">KB 3: Forward Chaining &amp; Conflict Resolution</a></li>
+          <li><a href="../knowledge-4/index.html" data-i18n="common.nav_kb4">KB 4: Backward Chaining (DFS)</a></li>
+          <li>
+            <a href="../knowledge-5/index.html" class="active" data-i18n="common.nav_kb5">KB 5: KB Validation &amp; Evaluation</a>
+            <ul class="sidebar-sublinks">
+              <li><a href="#why-qa" data-i18n="sub_1">Why Automated KB Validation?</a></li>
+              <li><a href="#five-checks" data-i18n="sub_2">The 5 Mandatory Validator Checks</a></li>
+              <li><a href="#three-color-dfs" data-i18n="sub_3">3-Color DFS Cycle Detection</a></li>
+              <li><a href="#alpha-beta-eval" data-i18n="sub_4">Alpha (15) &amp; Beta (10) Evaluation</a></li>
+              <li><a href="#type-errors" data-i18n="sub_5">Type I vs Type II Error Taxonomy</a></li>
+              <li><a href="#interactive-lab" data-i18n="sub_6">Interactive Validator Sandbox</a></li>
+              <li><a href="#checkpoint" data-i18n="sub_7">Knowledge Checkpoint</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="common.breadcrumb_dir">Directory</a>
+          <span class="sep">/</span>
+          <span data-i18n="bc_curr">KB 5: KB Validation, Cycle Detection &amp; Alpha/Beta Evaluation</span>
+        </nav>
+
+        <header class="page-header">
+          <span class="kb-kicker" data-i18n="kicker">KNOWLEDGE BASE 5 &middot; QA &amp; EVALUATION</span>
+          <h1 data-i18n="title">KB Validation, Cycle Detection &amp; Alpha/Beta System Evaluation</h1>
+          <p class="page-lead" data-i18n="lead">
+            Static graph verification in <code>engine/kb_validator.py</code> and end-to-end diagnostic benchmarking across 25 Alpha/Beta cases and 13 unit tests in <code>tests/evaluate_tests.py</code> and <code>tests/test_engines.py</code>.
+          </p>
+          <div class="source-pills">
+            <span class="source-pill">engine/kb_validator.py</span>
+            <span class="source-pill">tests/evaluate_tests.py</span>
+            <span class="source-pill">tests/test_engines.py</span>
+            <span class="source-pill">data/alpha_tests.json</span>
+            <span class="source-pill">data/beta_tests.json</span>
+          </div>
+        </header>
+
+        <h2 id="why-qa" data-i18n="h2_1">1. Why Static Validation &amp; Automated Testing Matter</h2>
+        <p data-i18n="p1_1">
+          Because production rules are authored by multiple team members and can even be appended live from the Streamlit UI (<code>app.py</code> Tab 2), a single typo in an OAV string, an out-of-range <code>cf_rule</code>, a duplicate <code>rule_id</code>, or an accidental cyclic rule chain can silently degrade diagnostic accuracy.
+        </p>
+        <p data-i18n="p1_2">
+          <code>validate_kb(rule_files, symptom_files) -> list[str]</code> acts as a compile-time linter across merged files, returning <code>[]</code> when all 54 rules and 62 symptoms pass.
+        </p>
+
+        <h2 id="five-checks" data-i18n="h2_2">2. The Five Mandatory Checks in <code>engine/kb_validator.py</code></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_chk">Check</th>
+                <th data-i18n="th_what">What It Inspects</th>
+                <th data-i18n="th_edge">Subtle Edge Case Handled</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="c1_n"><strong>1. Schema &amp; Strict Types</strong></td>
+                <td data-i18n="c1_w">Verifies all 11 <code>REQUIRED_FIELDS</code> exist and match exact Python types.</td>
+                <td data-i18n="c1_e">Uses <code>_is_int_strict</code> and <code>_is_number_strict</code> with <code>not isinstance(value, bool)</code> because in Python <code>isinstance(True, int)</code> is <code>True</code>! Also enforces exclusive <code>if_all</code> vs <code>if_any</code> and <code>hard_rule</code> alignment (<code>priority == 1</code>, <code>urgency == "khan_cap"</code>).</td>
+              </tr>
+              <tr>
+                <td data-i18n="c2_n"><strong>2. Value Bounds</strong></td>
+                <td data-i18n="c2_w">Checks <code>cf_rule</code> in <span class="math-inline" data-tex="[-1.0, 1.0]"></span> and <code>urgency</code> in <code>{"khan_cap", "cao", "trung_binh", "thap"}</code>.</td>
+                <td data-i18n="c2_e">Rejects string numbers or out-of-bounds certainties such as <code>1.5</code>.</td>
+              </tr>
+              <tr>
+                <td data-i18n="c3_n"><strong>3. Unique Rule IDs</strong></td>
+                <td data-i18n="c3_w">Tracks <code>seen_rule_ids: dict[str, str]</code> across all merged files.</td>
+                <td data-i18n="c3_e">Prevents TV2 (<code>R2_*</code>), TV3 (<code>R3_*</code>), or newly appended live rules from silently shadowing one another in <code>forward_engine.py</code>'s <code>last_rule_inferred</code> map.</td>
+              </tr>
+              <tr>
+                <td data-i18n="c4_n"><strong>4. Reference Integrity</strong></td>
+                <td data-i18n="c4_w">Every condition in <code>if_all</code>/<code>if_any</code> must exist in loaded <code>symptoms_*.json</code> OR in <code>all_conclusions</code> (any rule's <code>then</code>).</td>
+                <td data-i18n="c4_e">Catches orphan typos in 2-tier chains immediately.</td>
+              </tr>
+              <tr>
+                <td data-i18n="c5_n"><strong>5. Cycle Detection</strong></td>
+                <td data-i18n="c5_w">Builds directed dependency graph <code>cond &rarr; rule["then"]</code> and runs 3-color DFS.</td>
+                <td data-i18n="c5_e">Uses canonical rotation of cycles so <code>A &rarr; B &rarr; A</code> is reported once cleanly rather than once per starting node.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="three-color-dfs" data-i18n="h2_3">3. Three-Color DFS Cycle Detection (<code>_detect_cycles_dfs</code>)</h2>
+        <p data-i18n="p3_1">
+          In a directed rule dependency graph, merely tracking a boolean <code>visited</code> set cannot distinguish a <em>cross/forward edge</em> in a valid diamond DAG from a true <em>back-edge</em> forming a cycle. Therefore, <code>kb_validator.py</code> tracks three states per node:
+        </p>
+        <ul>
+          <li data-i18n="li3_1"><code>0</code> (Unvisited / White): Node has not been explored yet.</li>
+          <li data-i18n="li3_2"><code>1</code> (Visiting / Gray): Node is currently on the active recursion <code>stack</code>. Encountering a gray neighbor signals a directed cycle!</li>
+          <li data-i18n="li3_3"><code>2</code> (Visited / Black): Node and all descendants are completely explored; reaching a black neighbor is safe (just another path in a DAG).</li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>engine/kb_validator.py — _detect_cycles_dfs()</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code data-lang="python">def _detect_cycles_dfs(graph: dict[str, set[str]]) -> list[str]:
+    state: dict[str, int] = {}  # 0: unvisited, 1: visiting, 2: visited
+    stack: list[str] = []
+    seen_cycles: set[tuple[str, ...]] = set()
+    cycle_errors: list[str] = []
+
+    all_nodes = sorted(set(graph.keys()) | {v for nbrs in graph.values() for v in nbrs})
+
+    def dfs(node: str) -> None:
+        state[node] = 1
+        stack.append(node)
+        for neighbor in sorted(graph.get(node, ())):
+            nbr_state = state.get(neighbor, 0)
+            if nbr_state == 0:
+                dfs(neighbor)
+            elif nbr_state == 1:
+                idx = stack.index(neighbor)
+                cycle_body = stack[idx:]
+                min_idx = min(range(len(cycle_body)), key=lambda i: cycle_body[i])
+                canonical = tuple(cycle_body[min_idx:] + cycle_body[:min_idx])
+                if canonical not in seen_cycles:
+                    seen_cycles.add(canonical)
+                    cycle_path = " -> ".join(list(canonical) + [canonical[0]])
+                    cycle_errors.append(
+                        f"[Chu trình vòng lặp] Phát hiện vòng lặp trong tập luật: {cycle_path}"
+                    )
+        stack.pop()
+        state[node] = 2
+
+    for node in all_nodes:
+        if state.get(node, 0) == 0:
+            dfs(node)
+
+    return cycle_errors</code></pre>
+        </div>
+
+        <h2 id="alpha-beta-eval" data-i18n="h2_4">4. Alpha (15) &amp; Beta (10) System Evaluation</h2>
+        <p data-i18n="p4_1">
+          <code>tests/evaluate_tests.py</code> runs <code>run_forward_chaining</code> across 25 labeled scenarios from <code>data/alpha_tests.json</code> and <code>data/beta_tests.json</code>:
+        </p>
+        <ul>
+          <li data-i18n="li4_1"><strong>Alpha-Test (<code>ALPHA_01</code>–<code>ALPHA_15</code>, TV2):</strong> Clean canonical diagnoses covering scooters, manual motorcycles, 6 two-tier chains (<code>ALPHA_02</code>–<code>ALPHA_07</code>), and 4 safety Hard Rules (<code>ALPHA_12</code>–<code>ALPHA_15</code>).</li>
+          <li data-i18n="li4_2"><strong>Beta-Test (<code>BETA_01</code>–<code>BETA_10</code>, TV3):</strong> Adversarial robustness scenarios with missing symptoms (<code>BETA_01</code>: 2/3 symptoms at CF 0.5 &rarr; <code>0.3</code>), contradictory starter sounds (<code>BETA_02</code>), simultaneous low-confidence noise alongside electrical fire hazards (<code>BETA_03</code>), and multi-branch conflicts (<code>BETA_09</code>, <code>BETA_10</code>).</li>
+          <li data-i18n="li4_3"><strong>Current Verified Baseline:</strong> <code>25/25 (100.00%)</code> Top-1 accuracy, <code>25/25 (100.00%)</code> Hard Rule accuracy, <code>0</code> False Positives, <code>0</code> False Negatives, plus <code>13/13</code> unit tests passing in <code>tests/test_engines.py</code>.</li>
+        </ul>
+
+        <h2 id="type-errors" data-i18n="h2_5">5. Type I (False Positive) vs Type II (False Negative) Classification</h2>
+        <p data-i18n="p5_1">
+          If a future rule edit causes any test mismatch, <code>_classify_errors()</code> in <code>tests/evaluate_tests.py</code> classifies why it failed so engineers know whether to adjust <code>cf_rule</code> weights or fix missing rule coverage:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_err">Error Class</th>
+                <th data-i18n="th_trig">Trigger Condition in <code>_classify_errors()</code></th>
+                <th data-i18n="th_act">Diagnostic Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="e1_n"><strong>False Positive (Type I)</strong></td>
+                <td data-i18n="e1_t"><code>actual_top != expected_top</code> (wrong fault ranked #1) OR <code>actual_hard == True</code> when <code>expect_hard == False</code>.</td>
+                <td data-i18n="e1_a">Tighten overly broad rule conditions or lower an inflated <code>cf_rule</code> on the competing rule.</td>
+              </tr>
+              <tr>
+                <td data-i18n="e2_n"><strong>False Negative (Type II)</strong></td>
+                <td data-i18n="e2_t"><code>expected_top</code> missing completely or ranked below Top-1, OR missed Hard Rule alert (<code>expect=True, actual=False</code>).</td>
+                <td data-i18n="e2_a">Check vehicle frame mismatch, missing 2-tier link, or increase <code>cf_rule</code> for the expected diagnosis.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="interactive-lab" data-i18n="h2_6">6. Interactive KB Validator &amp; Cycle Detector Sandbox</h2>
+        <div id="lab-kb5" class="lab-panel">
+          <div class="lab-header">
+            <h3 data-i18n="lab_title">Run 5-Check Validation &amp; 3-Color DFS on Sample Rule Sets</h3>
+            <span class="lab-tag" data-i18n="common.lab_badge">INTERACTIVE LAB</span>
+          </div>
+          <div class="lab-controls">
+            <label>
+              <span data-i18n="lbl_pre">Test Rule Bundle:</span>
+              <select id="kb5-preset">
+                <option value="valid" data-i18n="opt_val">Valid 2-Tier Chain (R2_02 &rarr; R2_07) — 0 Errors</option>
+                <option value="bad_types_bounds" data-i18n="opt_bad">Buggy: bool priority, missing remedy, cf_rule=1.45, bad urgency</option>
+                <option value="orphan_dup" data-i18n="opt_dup">Buggy: Orphan condition + Duplicate rule_id</option>
+                <option value="cycle" data-i18n="opt_cyc">Buggy: Directed Cycle (R_C1 &rarr; R_C2 &rarr; R_C1)</option>
+              </select>
+            </label>
+            <button id="kb5-run" class="lab-btn" type="button" data-i18n="btn_run">Run validate_kb()</button>
+          </div>
+          <div id="kb5-output" class="lab-output"></div>
+        </div>
+
+        <h2 id="checkpoint" data-i18n="h2_7">7. Knowledge Checkpoint</h2>
+        <div class="quiz-panel">
+          <div class="lab-header">
+            <h3 data-i18n="quiz_title">Quick Quiz — Validation &amp; QA</h3>
+            <span class="lab-tag" data-i18n="common.checkpoint_badge">CHECKPOINT</span>
+          </div>
+
+          <div class="quiz-question" data-answer="1">
+            <p class="q-title" data-i18n="q1_t">1. Why does <code>kb_validator.py</code> implement <code>_is_int_strict</code> using <code>not isinstance(value, bool)</code>?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q1_a">A. Because JSON converts integers to booleans automatically.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_b">B. Because in Python <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> would otherwise pass silently.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_c">C. To allow <code>priority</code> to accept floating-point strings.</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q1_fb">Correct: In Python, <code>issubclass(bool, int)</code> is <code>True</code>, so strict checks must explicitly exclude booleans.</div>
+          </div>
+
+          <div class="quiz-question" data-answer="2">
+            <p class="q-title" data-i18n="q2_t">2. During <code>_detect_cycles_dfs()</code>, which neighbor state indicates a true directed cycle in the rule graph?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q2_a">A. State <code>0</code> (Unvisited)</button>
+              <button class="quiz-option" type="button" data-i18n="q2_b">B. State <code>2</code> (Completely visited)</button>
+              <button class="quiz-option" type="button" data-i18n="q2_c">C. State <code>1</code> (Currently on the active DFS stack)</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q2_fb">Correct: Reaching a gray node (<code>state == 1</code>) means we followed a back-edge to an ancestor on the active recursion stack, forming a cycle.</div>
+          </div>
+        </div>
+
+        <nav class="doc-pager" aria-label="Knowledge Base pagination">
+          <a href="../knowledge-4/index.html" class="pager-link">
+            <span class="pager-dir" data-i18n="common.pager_prev">&larr; Previous</span>
+            <span class="pager-title" data-i18n="prev_title">KB 4: Backward Chaining (DFS)</span>
+          </a>
+          <a href="../index.html" class="pager-link next">
+            <span class="pager-dir" data-i18n="common.pager_back">Back to &rarr;</span>
+            <span class="pager-title" data-i18n="common.pager_dir_title">Knowledge Base Directory</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title" data-i18n="common.toc_title">On this page</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="../assets/katex/katex.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/interactives.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB 2: Uncertainty Reasoning &amp; Stanford Certainty Factors</title>
+  <link rel="stylesheet" href="../assets/katex/katex.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="kb2">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" data-i18n="common.menu">Menu</button>
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark">KB</span>
+        <span data-i18n="common.brand">Expert System Knowledge Base</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="page-search" type="text" placeholder="Search KB 2..." data-i18n-placeholder="common.search_placeholder" autocomplete="off" />
+        <span id="search-count" class="search-count"></span>
+        <div id="search-results" class="search-results-panel"></div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-set-lang="vi">VI</button>
+        <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_directory_grp">Directory</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../index.html" data-i18n="common.nav_all_kbs">&larr; All Knowledge Bases</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_kb_grp">Knowledge Bases</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../knowledge-1/index.html" data-i18n="common.nav_kb1">KB 1: OAV Representation &amp; Frames</a></li>
+          <li>
+            <a href="../knowledge-2/index.html" class="active" data-i18n="common.nav_kb2">KB 2: Stanford Certainty Factors</a>
+            <ul class="sidebar-sublinks">
+              <li><a href="#why-uncertainty" data-i18n="sub_1">Why Uncertainty Math?</a></li>
+              <li><a href="#cf-semantics" data-i18n="sub_2">CF vs Probability</a></li>
+              <li><a href="#six-functions" data-i18n="sub_3">The 6 Core Operations</a></li>
+              <li><a href="#mycin-exercises" data-i18n="sub_4">Chapter 4 Worked Examples</a></li>
+              <li><a href="#assumptions" data-i18n="sub_5">Assumptions &amp; Limitations</a></li>
+              <li><a href="#interactive-lab" data-i18n="sub_6">Interactive CF Lab</a></li>
+              <li><a href="#checkpoint" data-i18n="sub_7">Knowledge Checkpoint</a></li>
+            </ul>
+          </li>
+          <li><a href="../knowledge-3/index.html" data-i18n="common.nav_kb3">KB 3: Forward Chaining &amp; Conflict Resolution</a></li>
+          <li><a href="../knowledge-4/index.html" data-i18n="common.nav_kb4">KB 4: Backward Chaining (DFS)</a></li>
+          <li><a href="../knowledge-5/index.html" data-i18n="common.nav_kb5">KB 5: KB Validation &amp; Evaluation</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="common.breadcrumb_dir">Directory</a>
+          <span class="sep">/</span>
+          <span data-i18n="bc_curr">KB 2: Stanford Certainty Factors</span>
+        </nav>
+
+        <header class="page-header">
+          <span class="kb-kicker" data-i18n="kicker">KNOWLEDGE BASE 2 &middot; CORE MATH</span>
+          <h1 data-i18n="title">Uncertainty Reasoning &amp; Stanford Certainty Factor (MYCIN) Algebra</h1>
+          <p class="page-lead" data-i18n="lead">
+            Mathematical foundations and exact Python implementation of the Stanford Certainty Factor model used to propagate heuristic rule confidence, resolve contradictory evidence, and bound cyclic rule convergence.
+          </p>
+          <div class="source-pills">
+            <span class="source-pill">engine/cf_engine.py</span>
+            <span class="source-pill">tests/test_engines.py</span>
+          </div>
+        </header>
+
+        <h2 id="why-uncertainty" data-i18n="h2_1">1. Why Certainty Factors Exist</h2>
+        <p data-i18n="p1_1">
+          In real-world motorcycle troubleshooting, riders rarely report crisp boolean facts. A rider might say: <em>"the headlight looks slightly dim"</em> (<span class="math-inline" data-tex="\text{CF} = 0.5"></span>), <em>"I think it clicked, not sure"</em> (<span class="math-inline" data-tex="\text{CF} = 0.4"></span>), or explicitly deny a symptom (<em>"definitely no burnt smell"</em>, <span class="math-inline" data-tex="\text{CF} = -1.0"></span>). Classical deductive logic and decision trees require exact truth values and collapse when inputs are missing, noisy, or contradictory.
+        </p>
+        <p data-i18n="p1_2">
+          At the same time, full Bayesian networks require exhaustive conditional probability tables <span class="math-inline" data-tex="P(E \mid H)"></span> and prior distributions across dozens of fault combinations—data that motorcycle mechanics express heuristically rather than statistically. The <strong>Stanford Certainty Factor (CF)</strong> model from MYCIN provides a compact, interpretable alternative using a single number per fact and per rule.
+        </p>
+
+        <h2 id="cf-semantics" data-i18n="h2_2">2. CF Semantics vs Probability</h2>
+        <p data-i18n="p2_1">
+          Historically in MYCIN, a Certainty Factor is defined as the difference between a Measure of Belief <span class="math-inline" data-tex="MB(H \mid E)"></span> and a Measure of Disbelief <span class="math-inline" data-tex="MD(H \mid E)"></span>:
+        </p>
+        <div class="math-block" data-tex="\text{CF}(H \mid E) = MB(H \mid E) - MD(H \mid E) \in [-1.0,\; +1.0]"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_prop">Property</th>
+                <th data-i18n="th_prob">Probability <span class="math-inline" data-tex="P(H)"></span></th>
+                <th data-i18n="th_cf">Stanford Certainty Factor <span class="math-inline" data-tex="\text{CF}(H)"></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r_range">Numeric Range</td>
+                <td><span class="math-inline" data-tex="[0, 1]"></span></td>
+                <td><span class="math-inline" data-tex="[-1, +1]"></span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r_ign">Complete Ignorance</td>
+                <td data-i18n="r_ign_p">Unclear without uniform prior</td>
+                <td data-i18n="r_ign_c"><span class="math-inline" data-tex="\text{CF} = 0.0"></span> (no evidence for or against)</td>
+              </tr>
+              <tr>
+                <td data-i18n="r_neg">Negation Law</td>
+                <td><span class="math-inline" data-tex="P(\neg H) = 1 - P(H)"></span></td>
+                <td><span class="math-inline" data-tex="\text{CF}(\neg H) = -\text{CF}(H)"></span></td>
+              </tr>
+              <tr>
+                <td data-i18n="r_comb">Independent Confirmations</td>
+                <td data-i18n="r_comb_p">Requires Bayes' rule &amp; priors</td>
+                <td data-i18n="r_comb_c">Monotonically increases toward <span class="math-inline" data-tex="1.0"></span> via <span class="math-inline" data-tex="cf_1 + cf_2 - cf_1 cf_2"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="six-functions" data-i18n="h2_3">3. The 6 Core Operations in <code>engine/cf_engine.py</code></h2>
+        <p data-i18n="p3_1">
+          All uncertainty reasoning in the entire Expert System flows through six pure functions in <code>engine/cf_engine.py</code>, rounded to 4 decimal places where multiplication or division occurs.
+        </p>
+
+        <h3 data-i18n="h3_conn">3.1 Logical Connectives (<code>cf_and</code>, <code>cf_or</code>, <code>cf_not</code>)</h3>
+        <div class="math-block" data-tex="\text{CF}(A \land B) = \min\big(\text{CF}(A), \text{CF}(B)\big), \qquad \text{CF}(A \lor B) = \max\big(\text{CF}(A), \text{CF}(B)\big), \qquad \text{CF}(\neg A) = -\text{CF}(A)"></div>
+        <p data-i18n="p3_2">
+          If an input list to <code>cf_and</code> or <code>cf_or</code> is empty <code>[]</code>, both functions safely return <code>0.0</code>. Note also that the Python code normalizes IEEE-754 negative zero <code>-0.0</code> to <code>0.0</code>.
+        </p>
+
+        <h3 data-i18n="h3_prop">3.2 Rule Propagation (<code>propagate_cf</code>)</h3>
+        <p data-i18n="p3_3">
+          When a rule's premise evaluates to <span class="math-inline" data-tex="\text{CF}_{\text{premise}}"></span> and the expert's rule strength is <span class="math-inline" data-tex="\text{CF}_{\text{rule}}"></span>:
+        </p>
+        <div class="math-block" data-tex="\text{propagate\_cf}(\text{CF}_P, \text{CF}_R) = \begin{cases} \operatorname{round}(\text{CF}_P \cdot \text{CF}_R,\; 4) & \text{if } \text{CF}_P > 0 \\ 0.0 & \text{if } \text{CF}_P \le 0 \end{cases}"></div>
+
+        <div class="callout note">
+          <div class="callout-title" data-i18n="co1_title">Why does <code>propagate_cf</code> return <code>0.0</code> when <code>cf_premise &lt;= 0</code>?</div>
+          <p data-i18n="co1_body">
+            A positive rule ("IF engine knocks THEN worn chain") does not imply the opposite diagnosis when the engine is silent—absence of a premise simply means the rule does <strong>not fire</strong>. Negative conclusions are authored explicitly via negation (e.g., <code>NOT chấn thương</code> in Exercise 2 or <code>!</code> prefix in <code>forward_engine.py</code>).
+          </p>
+        </div>
+
+        <h3 data-i18n="h3_comb">3.3 Combining Multiple Evidence Sources (<code>combine_cf</code>)</h3>
+        <p data-i18n="p3_4">
+          When two independent rules conclude the same hypothesis <span class="math-inline" data-tex="H"></span> with certainties <span class="math-inline" data-tex="cf_1"></span> and <span class="math-inline" data-tex="cf_2"></span>, <code>combine_cf(cf1, cf2)</code> merges them into a single net certainty rounded to 4 decimal places:
+        </p>
+        <div class="math-block" data-tex="\text{combine\_cf}(cf_1, cf_2) = \begin{cases} cf_1 + cf_2 - cf_1 \cdot cf_2 & \text{if } cf_1 > 0 \text{ and } cf_2 > 0 \\ cf_1 + cf_2 + cf_1 \cdot cf_2 & \text{if } cf_1 < 0 \text{ and } cf_2 < 0 \\ \dfrac{cf_1 + cf_2}{1 - \min(|cf_1|, |cf_2|)} & \text{if } cf_1 \cdot cf_2 \le 0 \text{ and denom} \neq 0 \\ 0.0 & \text{if } 1 - \min(|cf_1|, |cf_2|) = 0 \end{cases}"></div>
+        <p data-i18n="p3_5">
+          Notice the denominator guard: if two rules express total contradiction (<span class="math-inline" data-tex="cf_1 = 1.0, cf_2 = -1.0"></span>), <span class="math-inline" data-tex="1 - \min(1.0, 1.0) = 0"></span>, so <code>combine_cf</code> prevents <code>ZeroDivisionError</code> and returns <code>0.0</code>.
+        </p>
+
+        <h3 data-i18n="h3_conv">3.4 Cycle Convergence Stopping (<code>is_converged</code>)</h3>
+        <div class="math-block" data-tex="\text{is\_converged}(cf_{\text{old}}, cf_{\text{new}}, t) \iff |cf_{\text{new}} - cf_{\text{old}}| < \varepsilon \;\lor\; t \ge \text{max\_iter}"></div>
+        <p data-i18n="p3_6">
+          Default parameters in both <code>cf_engine.py</code> and <code>forward_engine.py</code> are <code>max_iter = 3</code> and <code>eps = 0.01</code>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>engine/cf_engine.py — propagate_cf &amp; combine_cf</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code data-lang="python">def propagate_cf(cf_premise: float, cf_rule: float) -> float:
+    if cf_premise <= 0.0:
+        return 0.0
+    result = round(float(cf_premise) * float(cf_rule), 4)
+    return 0.0 if result == 0.0 else result
+
+
+def combine_cf(cf1: float, cf2: float) -> float:
+    if cf1 > 0.0 and cf2 > 0.0:
+        result = cf1 + cf2 - (cf1 * cf2)
+    elif cf1 < 0.0 and cf2 < 0.0:
+        result = cf1 + cf2 + (cf1 * cf2)
+    else:
+        denominator = 1.0 - min(abs(cf1), abs(cf2))
+        if denominator == 0.0:
+            return 0.0
+        result = (cf1 + cf2) / denominator
+
+    rounded = round(float(result), 4)
+    return 0.0 if rounded == 0.0 else rounded</code></pre>
+        </div>
+
+        <h2 id="mycin-exercises" data-i18n="h2_4">4. Worked Verification: Chapter 4 Exercises</h2>
+        <p data-i18n="p4_1">
+          <code>tests/test_engines.py</code> directly verifies <code>cf_engine.py</code> against the two classic MYCIN exercises from Chapter 4 slides.
+        </p>
+
+        <h3 data-i18n="h3_ex1">Exercise 1 (John's Leg Diagnosis)</h3>
+        <p data-i18n="p4_2">
+          Given facts: <code>dau=1.0</code>, <code>sung=0.7</code>, <code>do=0.1</code>, <code>sot=0.4</code>, <code>qua_tai=1.0</code>, <code>di_chuyen_duoc=0.8</code>:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_rule">Rule</th>
+                <th data-i18n="th_prem">Premise Evaluation</th>
+                <th data-i18n="th_res">Propagated / Combined CF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>R1: <code>dau AND sot -> bi_nhiem_trung (0.6)</code></td>
+                <td><span class="math-inline" data-tex="\min(1.0, 0.4) = 0.4"></span></td>
+                <td><span class="math-inline" data-tex="0.4 \times 0.6 = 0.24"></span></td>
+              </tr>
+              <tr>
+                <td>R2: <code>dau AND sung -> bi_chan_thuong (0.8)</code></td>
+                <td><span class="math-inline" data-tex="\min(1.0, 0.7) = 0.7"></span></td>
+                <td><span class="math-inline" data-tex="0.7 \times 0.8 = 0.56"></span></td>
+              </tr>
+              <tr>
+                <td>R3: <code>qua_tai -> bi_nhiem_trung (0.5)</code></td>
+                <td><span class="math-inline" data-tex="1.0"></span></td>
+                <td data-i18n="ex1_r3"><span class="math-inline" data-tex="1.0 \times 0.5 = 0.5"></span> &rarr; <strong>Combined:</strong> <span class="math-inline" data-tex="0.24 + 0.5 - 0.12 = 0.62"></span></td>
+              </tr>
+              <tr>
+                <td>R4: <code>bi_chan_thuong AND do -> bi_gay (0.8)</code></td>
+                <td><span class="math-inline" data-tex="\min(0.56, 0.1) = 0.1"></span></td>
+                <td><span class="math-inline" data-tex="0.1 \times 0.8 = 0.08"></span></td>
+              </tr>
+              <tr>
+                <td>R5: <code>bi_chan_thuong AND di_chuyen_duoc -> qua_moi (0.9)</code></td>
+                <td><span class="math-inline" data-tex="\min(0.56, 0.8) = 0.56"></span></td>
+                <td><span class="math-inline" data-tex="0.56 \times 0.9 = 0.504"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 data-i18n="h3_ex2">Exercise 2 (Conflict Resolution &amp; 3-Iteration Cycle Convergence)</h3>
+        <p data-i18n="p4_3">
+          With upstream values <code>viem = 0.24</code>, <code>nhiem_trung = 0.5512</code>, and <code>met_moi = combine_cf(0.5, 0.3307) = 0.6653</code>, rules R5 (<code>met_moi AND van_dong_kem -> suy_nhuoc (0.8)</code>) and R6 (<code>suy_nhuoc -> van_dong_kem (0.5)</code>) form a positive feedback cycle bounded by <code>is_converged(..., max_iter=3, eps=0.01)</code>:
+        </p>
+        <ul>
+          <li data-i18n="ex2_i1"><strong>Iteration 1:</strong> <code>suy_nhuoc = 0.24</code>, <code>van_dong_kem = combine_cf(0.3, 0.12) = 0.384</code></li>
+          <li data-i18n="ex2_i2"><strong>Iteration 2:</strong> <code>suy_nhuoc = 0.3072</code>, <code>van_dong_kem = combine_cf(0.3, 0.1536) = 0.4075</code></li>
+          <li data-i18n="ex2_i3"><strong>Iteration 3:</strong> <code>suy_nhuoc = 0.326</code>, <code>van_dong_kem = combine_cf(0.3, 0.163) = 0.4141</code> (halts at <code>iteration == 3</code>)</li>
+          <li data-i18n="ex2_i4"><strong>Conflict on <code>chan_thuong</code>:</strong> R7 (<code>0.2899</code>) + R9 (<code>-0.2205</code> from <code>NOT chan_thuong</code>) + R10 (<code>0.072</code>) = <code>0.1546</code>; then R8 gives <code>gay = 0.0928</code>. Top conclusion remains <code>nhiem_trung = 0.5512</code>.</li>
+        </ul>
+
+        <h2 id="assumptions" data-i18n="h2_5">5. Assumptions, Limitations &amp; Common Mistakes</h2>
+        <div class="callout warning">
+          <div class="callout-title" data-i18n="co2_title">Theoretical Assumptions &amp; Failure Modes</div>
+          <ul>
+            <li data-i18n="co2_li1"><strong>Conditional Independence Assumption:</strong> <code>combine_cf</code> assumes the two rules provide independent lines of evidence. Writing two near-duplicate rules over the exact same symptom inflates certainty artificially.</li>
+            <li data-i18n="co2_li2"><strong>Rounding Non-Associativity:</strong> Because <code>combine_cf</code> rounds at 4 decimal places after each pairwise step, chaining 3+ mixed-sign rules in a different order can occasionally vary by <code>0.0001</code>.</li>
+            <li data-i18n="co2_li3"><strong>Double-Counting in Cycles:</strong> If you naively apply <code>combine_cf(old_cf, new_cf)</code> on the <em>same rule</em> every iteration instead of combining <code>base_fact</code> with each rule's latest contribution, a cycle balloons uncontrollably. See <a href="../knowledge-3/index.html">KB 3</a> for how <code>forward_engine.py</code> solves this.</li>
+          </ul>
+        </div>
+
+        <h2 id="interactive-lab" data-i18n="h2_6">6. Interactive Stanford CF Calculator &amp; Cycle Stepper</h2>
+        <div id="lab-kb2" class="lab-panel">
+          <div class="lab-header">
+            <h3 data-i18n="lab_a">Part A: Live CF Operation Playground</h3>
+            <span class="lab-tag" data-i18n="common.lab_badge">INTERACTIVE LAB</span>
+          </div>
+          <div class="lab-controls">
+            <label>cf1: <input id="kb2-cf1" type="number" step="0.05" min="-1" max="1" value="0.2899" /></label>
+            <label>cf2: <input id="kb2-cf2" type="number" step="0.05" min="-1" max="1" value="-0.2205" /></label>
+            <label>cf_premise: <input id="kb2-prem" type="number" step="0.05" min="-1" max="1" value="0.6" /></label>
+            <label>cf_rule: <input id="kb2-rule" type="number" step="0.05" min="-1" max="1" value="0.85" /></label>
+          </div>
+          <div id="kb2-calc-out" class="lab-output"></div>
+
+          <div class="lab-header" style="margin-top:18px;">
+            <h3 data-i18n="lab_b">Part B: Chapter 4 Exercise 2 Cycle Convergence Stepper</h3>
+            <span class="lab-tag" data-i18n="common.step_badge">STEP-BY-STEP</span>
+          </div>
+          <div class="lab-controls">
+            <button id="kb2-step-btn" class="lab-btn" type="button" data-i18n="btn_step">Step +1 Iteration</button>
+            <button id="kb2-reset-btn" class="lab-btn secondary" type="button" data-i18n="btn_reset">Reset</button>
+          </div>
+          <div id="kb2-cycle-out" class="lab-output"></div>
+        </div>
+
+        <h2 id="checkpoint" data-i18n="h2_7">7. Knowledge Checkpoint</h2>
+        <div class="quiz-panel">
+          <div class="lab-header">
+            <h3 data-i18n="quiz_title">Quick Quiz — Stanford CF Algebra</h3>
+            <span class="lab-tag" data-i18n="common.checkpoint_badge">CHECKPOINT</span>
+          </div>
+
+          <div class="quiz-question" data-answer="0">
+            <p class="q-title" data-i18n="q1_t">1. What does <code>propagate_cf(-0.8, 0.9)</code> return in <code>engine/cf_engine.py</code>?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q1_a">A. <code>0.0</code>, because a rule does not activate when <code>cf_premise &lt;= 0</code>.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_b">B. <code>-0.72</code>, because negative evidence always negates the conclusion.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_c">C. <code>0.72</code>, taking the absolute value of the premise.</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q1_fb">Correct: When <code>cf_premise &lt;= 0</code>, the rule fails to fire and contributes <code>0.0</code>.</div>
+          </div>
+
+          <div class="quiz-question" data-answer="2">
+            <p class="q-title" data-i18n="q2_t">2. If <code>cf1 = 0.6</code> and <code>cf2 = -0.4</code>, which formula branch does <code>combine_cf</code> execute?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q2_a">A. <code>cf1 + cf2 - cf1 * cf2</code></button>
+              <button class="quiz-option" type="button" data-i18n="q2_b">B. <code>cf1 + cf2 + cf1 * cf2</code></button>
+              <button class="quiz-option" type="button" data-i18n="q2_c">C. <code>(0.6 + (-0.4)) / (1 - min(0.6, 0.4)) = 0.3333</code></button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q2_fb">Correct: Opposite signs use <code>(cf1 + cf2) / (1 - min(|cf1|, |cf2|))</code>, yielding <code>0.2 / 0.6 = 0.3333</code>.</div>
+          </div>
+        </div>
+
+        <nav class="doc-pager" aria-label="Knowledge Base pagination">
+          <a href="../knowledge-1/index.html" class="pager-link">
+            <span class="pager-dir" data-i18n="common.pager_prev">&larr; Previous</span>
+            <span class="pager-title" data-i18n="prev_title">KB 1: OAV Representation &amp; Frames</span>
+          </a>
+          <a href="../knowledge-3/index.html" class="pager-link next">
+            <span class="pager-dir" data-i18n="common.pager_next">Next &rarr;</span>
+            <span class="pager-title" data-i18n="next_title">KB 3: Forward Chaining &amp; Conflict Resolution</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title" data-i18n="common.toc_title">On this page</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="../assets/katex/katex.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/interactives.js"></script>
+</body>
+</html>

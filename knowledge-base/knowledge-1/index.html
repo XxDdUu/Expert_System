@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB 1: OAV Knowledge Representation &amp; Vehicle Frames</title>
+  <link rel="stylesheet" href="../assets/katex/katex.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="kb1">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" data-i18n="common.menu">Menu</button>
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark">KB</span>
+        <span data-i18n="common.brand">Expert System Knowledge Base</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="page-search" type="text" placeholder="Search KB 1..." data-i18n-placeholder="common.search_placeholder" autocomplete="off" />
+        <span id="search-count" class="search-count"></span>
+        <div id="search-results" class="search-results-panel"></div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-set-lang="vi">VI</button>
+        <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_directory_grp">Directory</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../index.html" data-i18n="common.nav_all_kbs">&larr; All Knowledge Bases</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_kb_grp">Knowledge Bases</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li>
+            <a href="../knowledge-1/index.html" class="active" data-i18n="common.nav_kb1">KB 1: OAV Representation &amp; Frames</a>
+            <ul class="sidebar-sublinks">
+              <li><a href="#why-oav" data-i18n="sub_1">Why OAV Triples?</a></li>
+              <li><a href="#namespace-partition" data-i18n="sub_2">Namespace Partitioning</a></li>
+              <li><a href="#vehicle-frames" data-i18n="sub_3">Vehicle Frames</a></li>
+              <li><a href="#rule-anatomy" data-i18n="sub_4">Rule Anatomy &amp; 2-Tier Chains</a></li>
+              <li><a href="#kb-loader" data-i18n="sub_5">Runtime Loader &amp; Live Append</a></li>
+              <li><a href="#interactive-lab" data-i18n="sub_6">Interactive OAV Explorer</a></li>
+              <li><a href="#checkpoint" data-i18n="sub_7">Knowledge Checkpoint</a></li>
+            </ul>
+          </li>
+          <li><a href="../knowledge-2/index.html" data-i18n="common.nav_kb2">KB 2: Stanford Certainty Factors</a></li>
+          <li><a href="../knowledge-3/index.html" data-i18n="common.nav_kb3">KB 3: Forward Chaining &amp; Conflict Resolution</a></li>
+          <li><a href="../knowledge-4/index.html" data-i18n="common.nav_kb4">KB 4: Backward Chaining (DFS)</a></li>
+          <li><a href="../knowledge-5/index.html" data-i18n="common.nav_kb5">KB 5: KB Validation &amp; Evaluation</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="common.breadcrumb_dir">Directory</a>
+          <span class="sep">/</span>
+          <span data-i18n="bc_curr">KB 1: OAV Representation &amp; Vehicle Frames</span>
+        </nav>
+
+        <header class="page-header">
+          <span class="kb-kicker" data-i18n="kicker">KNOWLEDGE BASE 1 &middot; FOUNDATIONAL</span>
+          <h1 data-i18n="title">OAV Knowledge Representation, Vehicle Frames &amp; Modular Rule Bases</h1>
+          <p class="page-lead" data-i18n="lead">
+            How unstructured mechanic expertise is formalized into canonical Object-Attribute-Value (OAV) facts, partitioned across subsystems, scoped by motorcycle frame type, and chained into 1-tier and 2-tier production rules.
+          </p>
+          <div class="source-pills">
+            <span class="source-pill">data/symptoms_engine_fuel.json</span>
+            <span class="source-pill">data/symptoms_electric_start.json</span>
+            <span class="source-pill">data/kb_engine_fuel.json</span>
+            <span class="source-pill">data/kb_electric_start.json</span>
+            <span class="source-pill">engine/kb_loader.py</span>
+          </div>
+        </header>
+
+        <h2 id="why-oav" data-i18n="h2_1">1. Why OAV Triples Instead of Free-Text Labels?</h2>
+        <p data-i18n="p1_1">
+          A diagnostic expert system needs to match user observations against dozens of rules authored by different team members (TV2 for Engine/Fuel/Transmission/Safety, TV3 for Electrical/Starting). If facts were stored as arbitrary Vietnamese phrases, a minor wording difference (e.g., <em>"đèn pha mờ"</em> vs <em>"đèn xe yếu"</em>) would silently break rule matching.
+        </p>
+        <p data-i18n="p1_2">
+          The project solves this by encoding every symptom, intermediate conclusion, and final diagnosis as a deterministic ASCII <strong>Object-Attribute-Value (OAV)</strong> string key:
+        </p>
+        <div class="math-block" data-tex="\text{Fact Key} = \langle \text{object} \rangle . \langle \text{attribute} \rangle = \langle \text{value} \rangle"></div>
+        <p data-i18n="p1_3">
+          For example, <code>khoi_dong.de_may=khong_no</code> decomposes into:
+        </p>
+        <ul>
+          <li data-i18n="li1_1"><strong>Object:</strong> <code>khoi_dong</code> (the starting subsystem)</li>
+          <li data-i18n="li1_2"><strong>Attribute:</strong> <code>de_may</code> (electric starter cranking behavior)</li>
+          <li data-i18n="li1_3"><strong>Value:</strong> <code>khong_no</code> (fails to start)</li>
+        </ul>
+        <p data-i18n="p1_4">
+          Meanwhile, the human-facing Vietnamese text lives strictly as display metadata inside the symptom dictionary (<code>"question"</code>) and rule metadata (<code>"diagnosis_name"</code>, <code>"remedy"</code>). Inside <code>app.py</code>, helper <code>_humanize_fact()</code> translates OAV keys back into readable Vietnamese only at render time.
+        </p>
+
+        <div class="callout note">
+          <div class="callout-title" data-i18n="co1_title">Key Design Principle</div>
+          <p data-i18n="co1_body">
+            Working memory in this project is a flat Python dictionary <code>dict[str, float]</code> mapping an OAV key directly to a Certainty Factor <span class="math-inline" data-tex="\text{CF} \in [-1.0, 1.0]"></span>. Because OAV keys are unique canonical strings, rule matching reduces to <span class="math-inline" data-tex="O(1)"></span> dictionary lookups.
+          </p>
+        </div>
+
+        <h2 id="namespace-partition" data-i18n="h2_2">2. Subsystem Namespace Partitioning (TV2 vs TV3)</h2>
+        <p data-i18n="p2_1">
+          To let two knowledge engineers build independent JSON files without key collisions or duplicated rules, the project strictly partitions both <strong>object prefixes</strong> and <strong>rule ID prefixes</strong>:
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_contrib">Contributor &amp; Files</th>
+                <th data-i18n="th_obj">Allowed OAV Object Prefixes</th>
+                <th data-i18n="th_rid">Rule ID Prefix</th>
+                <th data-i18n="th_cnt">Dataset Counts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="td_tv2"><strong>TV2 (Engine, Fuel, Transmission, Safety)</strong><br /><code>symptoms_engine_fuel.json</code>, <code>kb_engine_fuel.json</code></td>
+                <td><code>dong_co</code>, <code>nhien_lieu</code>, <code>truyen_dong</code>, <code>an_toan</code></td>
+                <td><code>R2_01</code> – <code>R2_30</code></td>
+                <td data-i18n="td_tv2_cnt">36 symptoms (12 + 8 + 10 + 6)<br />30 rules (5 Hard, 5 Tier-1, 6 Tier-2)</td>
+              </tr>
+              <tr>
+                <td data-i18n="td_tv3"><strong>TV3 (Electrical &amp; Starting)</strong><br /><code>symptoms_electric_start.json</code>, <code>kb_electric_start.json</code></td>
+                <td><code>khoi_dong</code>, <code>dien</code></td>
+                <td><code>R3_01</code> – <code>R3_24</code></td>
+                <td data-i18n="td_tv3_cnt">26 symptoms (11 + 15)<br />24 rules (2 Hard, 4 Tier-1, 9 Tier-2)</td>
+              </tr>
+              <tr>
+                <td data-i18n="td_shared"><strong>Shared Reasoning Outputs</strong></td>
+                <td data-i18n="td_shared_obj"><code>ket_luan_trung_gian</code> (Tier-1 outputs)<br /><code>nguyen_nhan</code> (Final root diagnoses)</td>
+                <td data-i18n="td_shared_rid">Merged = 54 rules</td>
+                <td data-i18n="td_shared_cnt">62 total symptoms<br />9 intermediate targets, 15 Tier-2 rules, 7 Hard Rules</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="vehicle-frames" data-i18n="h2_3">3. Frame-Based Vehicle Filtering (<code>xe_so</code> vs <code>xe_tay_ga</code>)</h2>
+        <p data-i18n="p3_1">
+          Manual/clutch motorcycles (<code>xe_so</code>) and automatic CVT scooters (<code>xe_tay_ga</code>) have mechanically incompatible components. Asking a scooter rider about a chain drive (<code>sen_tai</code>) or asking a manual-bike rider about CVT rollers (<code>bi_noi</code>) and belt (<code>day_curoa</code>) degrades user trust and creates false rule checks.
+        </p>
+        <p data-i18n="p3_2">
+          Both symptom entries and rules carry a <code>vehicle_type</code> frame array containing <code>"xe_so"</code>, <code>"xe_tay_ga"</code>, or both:
+        </p>
+        <ul>
+          <li data-i18n="li3_1"><strong><code>xe_so</code>-only features:</strong> <code>truyen_dong.sen_tai</code>, <code>truyen_dong.con</code>, <code>truyen_dong.con_tay</code>, <code>truyen_dong.hop_so</code>, <code>khoi_dong.dap_chan</code>.</li>
+          <li data-i18n="li3_2"><strong><code>xe_tay_ga</code>-only features:</strong> <code>truyen_dong.day_curoa</code>, <code>truyen_dong.bi_noi</code>, <code>truyen_dong.bo_ba_cang</code>, <code>truyen_dong.lap_sau</code>, <code>truyen_dong.tang_toc=rung_dau</code>, <code>khoi_dong.cong_tac_phanh_de</code>, <code>khoi_dong.chan_chong_canh</code>, <code>dien.smartkey</code>.</li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>data/symptoms_engine_fuel.json (excerpt)</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code data-lang="json">{
+  "dong_co.tieng_dong=keu_lach_cach": {
+    "question": "Động cơ có phát ra tiếng kêu lạch cạch khi lên ga không?",
+    "category": "dong_co",
+    "vehicle_type": ["xe_so", "xe_tay_ga"]
+  },
+  "truyen_dong.tang_toc=rung_dau": {
+    "question": "Xe có bị rung giật phần đầu khi mới lên ga xuất phát không?",
+    "category": "truyen_dong",
+    "vehicle_type": ["xe_tay_ga"]
+  }
+}</code></pre>
+        </div>
+
+        <h2 id="rule-anatomy" data-i18n="h2_4">4. Rule Anatomy &amp; Two-Tier Inference Chains</h2>
+        <p data-i18n="p4_1">
+          Every production rule in <code>kb_engine_fuel.json</code> and <code>kb_electric_start.json</code> follows a strict 11-field schema. Notice the separation between conjunctive rules (<code>if_all</code>) and disjunctive rules (<code>if_any</code>): in standard authored rules, one is populated and the other is left empty <code>[]</code>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>data/kb_engine_fuel.json — Tier-1 (R2_02), Tier-2 (R2_07), and Hard Rule (R2_30)</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code data-lang="json">[
+  {
+    "rule_id": "R2_02",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": ["nhien_lieu.tieu_hao=hao_xang", "dong_co.khoi_po=khoi_den"],
+    "if_any": [],
+    "then": "ket_luan_trung_gian.nhien_lieu=hoa_khi_qua_giau_xang",
+    "cf_rule": 0.85,
+    "diagnosis_name": "Hỗn hợp hòa khí quá giàu xăng (dư nhiên liệu)",
+    "remedy": "Kiểm tra lọc gió, tỷ lệ xăng gió trên chế hòa khí hoặc lưu lượng phun của kim phun FI.",
+    "urgency": "trung_binh"
+  },
+  {
+    "rule_id": "R2_07",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "ket_luan_trung_gian.nhien_lieu=hoa_khi_qua_giau_xang",
+      "nhien_lieu.loc_gio=ban_nghet"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.nhien_lieu=tac_ban_loc_gio_dong_co",
+    "cf_rule": 0.88,
+    "diagnosis_name": "Tắc bẩn lọc gió động cơ gây thiếu không khí và dư xăng",
+    "remedy": "Thay tấm lọc gió mới đúng chuẩn (hoặc vệ sinh với lọc mút), tránh xịt hơi mạnh làm rách lọc giấy tẩm dầu.",
+    "urgency": "thap"
+  },
+  {
+    "rule_id": "R2_30",
+    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "priority": 1,
+    "hard_rule": true,
+    "if_all": ["an_toan.ro_ri=chay_xang_duoi_gam"],
+    "if_any": [],
+    "then": "nguyen_nhan.an_toan=ro_ri_nhien_lieu_nguy_hiem",
+    "cf_rule": 1.0,
+    "diagnosis_name": "Rò rỉ nhiên liệu — Nguy cơ cháy nổ cao",
+    "remedy": "Dừng xe ngay lập tức, tắt khóa điện, tránh xa nguồn lửa và đưa đi kiểm tra ống dẫn xăng.",
+    "urgency": "khan_cap"
+  }
+]</code></pre>
+        </div>
+
+        <h3 data-i18n="h3_why2tier">Why Use Two-Tier Rules Instead of Flat Rules?</h3>
+        <p data-i18n="p4_2">
+          Two-tier rules abstract recurring symptom syndromes into reusable <code>ket_luan_trung_gian.*</code> concepts. For example, <code>ket_luan_trung_gian.dien=dien_ap_he_thong_thap</code> can be inferred by either <code>R3_02</code> (dim headlight + weak horn) or <code>R3_03</code> (won't start + dim headlight), and then reused cleanly by three downstream rules (<code>R3_07</code> weak battery, <code>R3_08</code> bad regulator/stator, <code>R3_09</code> corroded battery terminals) without duplicating combinations.
+        </p>
+
+        <figure class="diagram-card">
+          <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-tier rule graph for electrical voltage drop">
+            <rect x="0" y="0" width="820" height="220" fill="#ffffff" rx="8" />
+            <rect x="20" y="24" width="215" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="30" y="47" font-family="monospace" font-size="11" fill="#0f172a">dien.den_pha=mo_yeu</text>
+            <rect x="20" y="76" width="215" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="30" y="99" font-family="monospace" font-size="11" fill="#0f172a">dien.coi_xe=keu_yeu_hoac_khan</text>
+            <rect x="20" y="128" width="215" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="30" y="151" font-family="monospace" font-size="11" fill="#0f172a">khoi_dong.de_may=khong_no</text>
+
+            <rect x="295" y="74" width="245" height="54" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5" />
+            <text x="307" y="96" font-family="sans-serif" font-size="11" font-weight="700" fill="#0369a1">Tier 1: R3_02 (0.85) / R3_03 (0.80)</text>
+            <text x="307" y="114" font-family="monospace" font-size="10.5" fill="#0f172a">ket_luan_trung_gian.dien=...thap</text>
+
+            <rect x="595" y="22" width="205" height="44" rx="6" fill="#dcfce7" stroke="#15803d" />
+            <text x="605" y="41" font-family="sans-serif" font-size="11" font-weight="700" fill="#15803d">R3_07 (0.75)</text>
+            <text x="605" y="57" font-family="monospace" font-size="10.5" fill="#0f172a">...=ac_quy_yeu_hoac_hong</text>
+
+            <rect x="595" y="84" width="205" height="44" rx="6" fill="#dcfce7" stroke="#15803d" />
+            <text x="605" y="103" font-family="sans-serif" font-size="11" font-weight="700" fill="#15803d">R3_08 (0.88)</text>
+            <text x="605" y="119" font-family="monospace" font-size="10.5" fill="#0f172a">...=hong_bo_sac_hoac_cuon_phat</text>
+
+            <rect x="595" y="146" width="205" height="44" rx="6" fill="#dcfce7" stroke="#15803d" />
+            <text x="605" y="165" font-family="sans-serif" font-size="11" font-weight="700" fill="#15803d">R3_09 (0.86)</text>
+            <text x="605" y="181" font-family="monospace" font-size="10.5" fill="#0f172a">...=tiep_xuc_coc_binh_kem</text>
+
+            <path d="M 235 43 L 293 90" stroke="#0369a1" stroke-width="1.5" fill="none" />
+            <path d="M 235 95 L 293 101" stroke="#0369a1" stroke-width="1.5" fill="none" />
+            <path d="M 235 147 L 293 114" stroke="#0369a1" stroke-width="1.5" fill="none" />
+            <path d="M 540 94 L 593 44" stroke="#15803d" stroke-width="1.5" fill="none" />
+            <path d="M 540 102 L 593 106" stroke="#15803d" stroke-width="1.5" fill="none" />
+            <path d="M 540 112 L 593 168" stroke="#15803d" stroke-width="1.5" fill="none" />
+          </svg>
+          <figcaption class="diagram-caption" data-i18n="fig1_cap">
+            How intermediate conclusion <code>ket_luan_trung_gian.dien=dien_ap_he_thong_thap</code> decouples symptom detection (R3_02, R3_03) from root-cause isolation (R3_07, R3_08, R3_09).
+          </figcaption>
+        </figure>
+
+        <div class="callout warning">
+          <div class="callout-title" data-i18n="co2_title">Common Mistakes &amp; Hard Rule Constraints</div>
+          <ul>
+            <li data-i18n="co2_li1"><strong>Missing <code>hard_rule</code> alignment:</strong> In TV2 rules (<code>R2_26</code>–<code>R2_30</code>), <code>hard_rule: true</code> enforces <code>priority = 1</code>, <code>urgency = "khan_cap"</code>, and <code>cf_rule = 1.0</code>. Note that TV3's <code>R3_16</code> and <code>R3_17</code> have <code>hard_rule: true</code>, <code>priority: 1</code>, <code>urgency: "khan_cap"</code>, with <code>cf_rule: 0.96</code> and <code>0.95</code> — which <code>kb_validator.py</code> permits because it validates <code>priority == 1</code> and <code>urgency == "khan_cap"</code>.</li>
+            <li data-i18n="co2_li2"><strong>Cross-vehicle symptom mismatch:</strong> Every root symptom inside a rule's <code>if_all</code>/<code>if_any</code> must support all vehicle types declared in that rule's <code>vehicle_type</code> list (enforced by <code>test_engines.py</code>).</li>
+          </ul>
+        </div>
+
+        <h2 id="kb-loader" data-i18n="h2_5">5. Runtime Loader &amp; Live Rule Persistence (<code>engine/kb_loader.py</code>)</h2>
+        <p data-i18n="p5_1">
+          <code>engine/kb_loader.py</code> merges any number of symptom dictionaries and rule arrays at runtime, and also implements <code>append_rule(rule_file, new_rule)</code> so users in Tab 2 of <code>app.py</code> can author new rules live into JSON without restarting the inference engine.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>engine/kb_loader.py — append_rule()</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code data-lang="python">def append_rule(rule_file: str, new_rule: dict) -> None:
+    """Append a new rule to the end of a JSON rule file and save as UTF-8."""
+    if not isinstance(new_rule, dict):
+        raise ValueError("Luật mới phải là một dictionary hợp lệ.")
+
+    path = Path(rule_file)
+    if path.is_file():
+        with path.open("r", encoding="utf-8") as f:
+            existing_rules: Any = json.load(f)
+        if not isinstance(existing_rules, list):
+            raise ValueError(f"Tệp luật '{rule_file}' phải là JSON array (list).")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        existing_rules = []
+
+    new_rule_id = new_rule.get("rule_id")
+    if new_rule_id:
+        existing_ids = {
+            r.get("rule_id") for r in existing_rules if isinstance(r, dict)
+        }
+        if new_rule_id in existing_ids:
+            raise ValueError(
+                f"Mã luật '{new_rule_id}' đã tồn tại trong '{path.name}'."
+            )
+
+    existing_rules.append(dict(new_rule))
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(existing_rules, f, ensure_ascii=False, indent=2)
+        f.write("\n")</code></pre>
+        </div>
+
+        <h2 id="interactive-lab" data-i18n="h2_6">6. Interactive OAV Rule &amp; Frame Explorer</h2>
+        <div id="lab-kb1" class="lab-panel">
+          <div class="lab-header">
+            <h3 data-i18n="lab_title">Explore Project Rules by Vehicle Frame &amp; Tier</h3>
+            <span class="lab-tag" data-i18n="common.lab_badge">INTERACTIVE LAB</span>
+          </div>
+          <div class="lab-controls">
+            <label>
+              <span data-i18n="lbl_vtype">Vehicle Frame:</span>
+              <select id="kb1-vehicle">
+                <option value="all" data-i18n="opt_v_all">All (xe_so &amp; xe_tay_ga)</option>
+                <option value="xe_tay_ga" data-i18n="opt_v_ga">xe_tay_ga (Scooter / CVT)</option>
+                <option value="xe_so" data-i18n="opt_v_so">xe_so (Manual / Semi-auto)</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="lbl_tier">Rule Tier / Type:</span>
+              <select id="kb1-tier">
+                <option value="all" data-i18n="opt_t_all">All Sample Rules</option>
+                <option value="tier1" data-i18n="opt_t_1">Tier 1 (Intermediate Outputs)</option>
+                <option value="tier2" data-i18n="opt_t_2">Tier 2 (Chained Rules)</option>
+                <option value="hard" data-i18n="opt_t_h">Hard Rules (Safety Critical)</option>
+              </select>
+            </label>
+          </div>
+          <div id="kb1-output" class="lab-output"></div>
+        </div>
+
+        <h2 id="checkpoint" data-i18n="h2_7">7. Knowledge Checkpoint</h2>
+        <div class="quiz-panel">
+          <div class="lab-header">
+            <h3 data-i18n="quiz_title">Quick Quiz — Test Your Understanding</h3>
+            <span class="lab-tag" data-i18n="common.checkpoint_badge">CHECKPOINT</span>
+          </div>
+
+          <div class="quiz-question" data-answer="1">
+            <p class="q-title" data-i18n="q1_t">1. Why does the system separate <code>symptoms_*.json</code> and <code>kb_*.json</code> using OAV keys instead of storing Vietnamese sentences directly in <code>if_all</code>?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q1_a">A. JSON files cannot encode Vietnamese UTF-8 characters inside arrays.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_b">B. Canonical ASCII OAV keys allow exact O(1) fact lookup across TV2 and TV3 rules without wording drift, while display text stays decoupled in metadata.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_c">C. Streamlit only accepts strings containing dots and equals signs as widget keys.</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q1_fb">Correct: OAV keys decouple logical matching from UI presentation and prevent multi-author string mismatches.</div>
+          </div>
+
+          <div class="quiz-question" data-answer="2">
+            <p class="q-title" data-i18n="q2_t">2. Which object prefix belongs exclusively to TV2 and must NOT appear in TV3's electrical/starting files?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q2_a">A. <code>ket_luan_trung_gian</code></button>
+              <button class="quiz-option" type="button" data-i18n="q2_b">B. <code>nguyen_nhan</code></button>
+              <button class="quiz-option" type="button" data-i18n="q2_c">C. <code>truyen_dong</code></button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q2_fb">Correct: <code>truyen_dong</code> (along with <code>dong_co</code>, <code>nhien_lieu</code>, <code>an_toan</code>) belongs to TV2, while <code>ket_luan_trung_gian</code> and <code>nguyen_nhan</code> are shared conclusion prefixes.</div>
+          </div>
+        </div>
+
+        <nav class="doc-pager" aria-label="Knowledge Base pagination">
+          <a href="../index.html" class="pager-link">
+            <span class="pager-dir" data-i18n="common.pager_dir">&larr; Directory</span>
+            <span class="pager-title" data-i18n="common.pager_dir_title">Knowledge Base Overview</span>
+          </a>
+          <a href="../knowledge-2/index.html" class="pager-link next">
+            <span class="pager-dir" data-i18n="common.pager_next">Next &rarr;</span>
+            <span class="pager-title" data-i18n="next_title">KB 2: Stanford Certainty Factors</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title" data-i18n="common.toc_title">On this page</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="../assets/katex/katex.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/interactives.js"></script>
+</body>
+</html>

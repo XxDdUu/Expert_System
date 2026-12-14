@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KB 4: Goal-Driven Backward Chaining (DFS)</title>
+  <link rel="stylesheet" href="../assets/katex/katex.css" />
+  <link rel="stylesheet" href="../assets/css/main.css" />
+</head>
+<body data-page="kb4">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" data-i18n="common.menu">Menu</button>
+      <a href="../index.html" class="brand-link">
+        <span class="brand-mark">KB</span>
+        <span data-i18n="common.brand">Expert System Knowledge Base</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="page-search" type="text" placeholder="Search KB 4..." data-i18n-placeholder="common.search_placeholder" autocomplete="off" />
+        <span id="search-count" class="search-count"></span>
+        <div id="search-results" class="search-results-panel"></div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-set-lang="vi">VI</button>
+        <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_directory_grp">Directory</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../index.html" data-i18n="common.nav_all_kbs">&larr; All Knowledge Bases</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_kb_grp">Knowledge Bases</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="../knowledge-1/index.html" data-i18n="common.nav_kb1">KB 1: OAV Representation &amp; Frames</a></li>
+          <li><a href="../knowledge-2/index.html" data-i18n="common.nav_kb2">KB 2: Stanford Certainty Factors</a></li>
+          <li><a href="../knowledge-3/index.html" data-i18n="common.nav_kb3">KB 3: Forward Chaining &amp; Conflict Resolution</a></li>
+          <li>
+            <a href="../knowledge-4/index.html" class="active" data-i18n="common.nav_kb4">KB 4: Backward Chaining (DFS)</a>
+            <ul class="sidebar-sublinks">
+              <li><a href="#why-backward" data-i18n="sub_1">Why Backward Chaining?</a></li>
+              <li><a href="#dfs-algorithm" data-i18n="sub_2">Step-by-Step DFS Algorithm</a></li>
+              <li><a href="#cycle-safety" data-i18n="sub_3">Cycle Guard &amp; Short-Circuiting</a></li>
+              <li><a href="#partial-fallback" data-i18n="sub_4">Partial-Goal Fallback in app.py</a></li>
+              <li><a href="#limitations" data-i18n="sub_5">Design Tradeoffs</a></li>
+              <li><a href="#interactive-lab" data-i18n="sub_6">Interactive DFS Visualizer</a></li>
+              <li><a href="#checkpoint" data-i18n="sub_7">Knowledge Checkpoint</a></li>
+            </ul>
+          </li>
+          <li><a href="../knowledge-5/index.html" data-i18n="common.nav_kb5">KB 5: KB Validation &amp; Evaluation</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <article class="doc-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html" data-i18n="common.breadcrumb_dir">Directory</a>
+          <span class="sep">/</span>
+          <span data-i18n="bc_curr">KB 4: Goal-Driven Backward Chaining (DFS)</span>
+        </nav>
+
+        <header class="page-header">
+          <span class="kb-kicker" data-i18n="kicker">KNOWLEDGE BASE 4 &middot; INFERENCE CORE</span>
+          <h1 data-i18n="title">Goal-Driven Backward Chaining (DFS) &amp; Missing Symptom Discovery</h1>
+          <p class="page-lead" data-i18n="lead">
+            How <code>engine/backward_engine.py</code> works backward from a candidate diagnosis through intermediate conclusions to discover missing root symptoms to ask the user—without triggering infinite recursion on cyclic rules.
+          </p>
+          <div class="source-pills">
+            <span class="source-pill">engine/backward_engine.py</span>
+            <span class="source-pill">app.py (_suggest_partial_goals)</span>
+            <span class="source-pill">tests/test_engines.py</span>
+          </div>
+        </header>
+
+        <h2 id="why-backward" data-i18n="h2_1">1. Why Backward Chaining Complements Forward Chaining</h2>
+        <p data-i18n="p1_1">
+          Forward chaining evaluates whatever symptoms the user happened to enter upfront. In <code>BETA_01</code>, a scooter rider only reports two weak symptoms: <code>khoi_dong.de_may=khong_no</code> (<span class="math-inline" data-tex="0.9"></span>) and <code>dien.den_pha=mo_yeu</code> (<span class="math-inline" data-tex="0.5"></span>). Forward chaining still fires the 2-tier chain <code>R3_03</code> &rarr; <code>R3_07</code> and produces <code>nguyen_nhan.dien=ac_quy_yeu_hoac_hong</code>, but with low certainty <span class="math-inline" data-tex="\text{CF} = 0.3"></span>.
+        </p>
+        <p data-i18n="p1_2">
+          Instead of forcing the user to browse all 62 symptoms manually, <strong>Backward Chaining</strong> takes that top candidate goal (<code>ac_quy_yeu_hoac_hong</code>) and asks: <em>"Which unasked root symptoms appear in rules that prove or strengthen this goal?"</em> In <code>BETA_01</code>, it immediately discovers <code>khoi_dong.tieng_de=quay_yeu</code> (from <code>R3_01</code>) and <code>dien.coi_xe=keu_yeu_hoac_khan</code> (from <code>R3_02</code> via intermediate <code>dien_ap_he_thong_thap</code>).
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_dim">Dimension</th>
+                <th data-i18n="th_fwd">Forward Chaining (<code>forward_engine.py</code>)</th>
+                <th data-i18n="th_bwd">Backward Chaining (<code>backward_engine.py</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="r_dir">Reasoning Direction</td>
+                <td data-i18n="r_dir_f">Data-driven (Symptoms &rarr; Conclusions)</td>
+                <td data-i18n="r_dir_b">Goal-driven (Hypothesis &rarr; Missing Root Symptoms)</td>
+              </tr>
+              <tr>
+                <td data-i18n="r_in">Input</td>
+                <td><code>vehicle_type</code>, <code>initial_facts</code>, <code>rules</code></td>
+                <td><code>goal</code>, <code>known_facts</code>, <code>rules</code>, <code>vehicle_type</code></td>
+              </tr>
+              <tr>
+                <td data-i18n="r_cyc">Cycle Handling</td>
+                <td data-i18n="r_cyc_f">Bounded iterative convergence (<code>max_iter=3, eps=0.01</code>)</td>
+                <td data-i18n="r_cyc_b">Shared <code>_visited</code> goal set</td>
+              </tr>
+              <tr>
+                <td data-i18n="r_role">Role in <code>app.py</code></td>
+                <td data-i18n="r_role_f">Computes diagnosis CFs &amp; hard alerts</td>
+                <td data-i18n="r_role_b">Generates targeted radio questions to confirm top fault</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="dfs-algorithm" data-i18n="h2_2">2. Step-by-Step DFS Algorithm in <code>engine/backward_engine.py</code></h2>
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <h4 data-i18n="s1_h">Cycle Guard Check</h4>
+              <p data-i18n="s1_p">If <code>goal in visited</code>, return <code>[]</code> immediately; otherwise add <code>goal</code> to <code>visited</code>.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <h4 data-i18n="s2_h">Identify Intermediate Conclusions</h4>
+              <p data-i18n="s2_p">Build <code>intermediate_conclusions = {rule["then"] for rule in rules ...}</code>. Any condition inside this set is a subgoal, whereas anything outside it is an askable root symptom.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <h4 data-i18n="s3_h">Filter Rules Matching Goal &amp; Frame</h4>
+              <p data-i18n="s3_p">Select every rule where <code>rule.get("then") == goal</code> and <code>_matches_vehicle_type(rule, vehicle_type)</code> is <code>True</code>.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div>
+              <h4 data-i18n="s4_h">Expand Conditions Depth-First &amp; Deduplicate</h4>
+              <p data-i18n="s4_p">For each condition in <code>if_all + if_any</code>: skip if already in <code>known_facts</code>; recurse if in <code>intermediate_conclusions</code>; otherwise append to <code>missing_questions</code> if not in <code>seen_questions</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>engine/backward_engine.py — get_missing_questions()</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code data-lang="python">def get_missing_questions(
+    goal: str,
+    known_facts: dict[str, float],
+    rules: list[dict],
+    vehicle_type: str,
+    _visited: set[str] | None = None,
+) -> list[str]:
+    visited = set() if _visited is None else _visited
+    if goal in visited:
+        return []
+    visited.add(goal)
+
+    intermediate_conclusions = {
+        rule["then"] for rule in rules if isinstance(rule, dict) and "then" in rule
+    }
+
+    matching_rules = [
+        rule
+        for rule in rules
+        if isinstance(rule, dict)
+        and rule.get("then") == goal
+        and _matches_vehicle_type(rule, vehicle_type)
+    ]
+
+    missing_questions: list[str] = []
+    seen_questions: set[str] = set()
+
+    for rule in matching_rules:
+        conditions = list(rule.get("if_all", [])) + list(rule.get("if_any", []))
+        for condition in conditions:
+            if condition in known_facts:
+                continue
+
+            if condition in intermediate_conclusions:
+                sub_questions = get_missing_questions(
+                    condition, known_facts, rules, vehicle_type, visited
+                )
+                for question in sub_questions:
+                    if question not in seen_questions:
+                        seen_questions.add(question)
+                        missing_questions.append(question)
+            else:
+                if condition not in seen_questions:
+                    seen_questions.add(condition)
+                    missing_questions.append(condition)
+
+    return missing_questions</code></pre>
+        </div>
+
+        <h2 id="cycle-safety" data-i18n="h2_3">3. Cycle Prevention &amp; Known-Intermediate Short-Circuiting</h2>
+        <p data-i18n="p3_1">
+          Suppose a rule base temporarily contains a mutual dependency <span class="math-inline" data-tex="A \leftrightarrow B"></span> (as explicitly tested in <code>test_cyclic_rules_a_to_b_to_a_no_recursion_error</code> inside <code>tests/test_engines.py</code>):
+        </p>
+        <ul>
+          <li data-i18n="li3_1"><strong>Rule 1:</strong> <code>ket_luan_trung_gian.dien=B</code> AND <code>dien.symptom_1=co</code> &rarr; <code>nguyen_nhan.dien=A</code></li>
+          <li data-i18n="li3_2"><strong>Rule 2:</strong> <code>nguyen_nhan.dien=A</code> AND <code>dien.symptom_2=co</code> OR (<code>dien.symptom_1=co</code>, <code>dien.symptom_3=co</code>) &rarr; <code>ket_luan_trung_gian.dien=B</code></li>
+        </ul>
+        <p data-i18n="p3_2">
+          When called with <code>goal="nguyen_nhan.dien=A"</code> and <code>known_facts={"dien.symptom_3=co": 0.9}</code>, DFS visits <code>A</code>, recurses into subgoal <code>B</code>, encounters <code>A</code> again, sees <code>A in visited</code> and terminates without <code>RecursionError</code>, returning <code>["dien.symptom_2=co", "dien.symptom_1=co"]</code> in exact discovery order without duplicates or leaking intermediate nodes <code>A</code> or <code>B</code>.
+        </p>
+        <p data-i18n="p3_3">
+          Similarly, if an intermediate conclusion itself is already present in <code>known_facts</code> (e.g., <code>ket_luan_trung_gian.dien=mid</code>), line 60 (<code>if condition in known_facts: continue</code>) short-circuits the subtree so the user is never re-asked its underlying symptoms.
+        </p>
+
+        <h2 id="partial-fallback" data-i18n="h2_4">4. Closed-Loop Integration in <code>app.py</code></h2>
+        <p data-i18n="p4_1">
+          What happens if the user selects only 1 symptom and <strong>no</strong> rule in <code>run_forward_chaining()</code> fires at all (so <code>diagnoses</code> is empty)? <code>app.py</code> handles this edge case via <code>_suggest_partial_goals(vehicle_type, known_facts, rules)</code>:
+        </p>
+        <ol>
+          <li data-i18n="ol1">Finds all rules compatible with <code>vehicle_type</code> whose conditions overlap with positive facts in <code>known_facts</code>.</li>
+          <li data-i18n="ol2">Sorts candidate goals by descending overlap count and takes the top 5 goals.</li>
+          <li data-i18n="ol3">Calls <code>get_missing_questions(goal, known_facts, rules, vehicle_type)</code> on each and caps total follow-up questions at 6.</li>
+          <li data-i18n="ol4">Once the user answers those questions in the Streamlit radio form, <code>app.py</code> merges the answers into <code>selected_facts</code> and re-runs forward chaining automatically.</li>
+        </ol>
+
+        <h2 id="limitations" data-i18n="h2_5">5. Assumptions &amp; Limitations</h2>
+        <div class="callout warning">
+          <div class="callout-title" data-i18n="co_lim_title">Subtle Behaviors to Remember</div>
+          <ul>
+            <li data-i18n="co_lim_1"><strong>Shared <code>visited</code> Set Across Sibling Branches:</strong> Because <code>visited</code> is mutated in-place (not popped on exit), an intermediate subgoal is expanded at most once per top-level call even in a diamond DAG—which prevents exponential blowup, while still returning every reachable root symptom under the first expansion.</li>
+            <li data-i18n="co_lim_2"><strong>No <code>!</code> Prefix Stripping in Backward Engine:</strong> Unlike <code>forward_engine.py</code> (which supports optional <code>!</code> negation), <code>backward_engine.py</code> treats condition strings literally. The shipped JSON rule bases (<code>R2_*</code> and <code>R3_*</code>) do not use <code>!</code> prefixes, so all 54 rules work identically across both engines.</li>
+          </ul>
+        </div>
+
+        <h2 id="interactive-lab" data-i18n="h2_6">6. Interactive Backward Chaining (DFS) Visualizer</h2>
+        <div id="lab-kb4" class="lab-panel">
+          <div class="lab-header">
+            <h3 data-i18n="lab_title">Trace DFS Subgoal Expansion &amp; Cycle Guard Live</h3>
+            <span class="lab-tag" data-i18n="common.lab_badge">INTERACTIVE LAB</span>
+          </div>
+          <div class="lab-controls">
+            <label>
+              <span data-i18n="lbl_goal">Target Goal / Graph:</span>
+              <select id="kb4-goal">
+                <option value="battery" data-i18n="opt_bat">2-Tier Diagnosis: nguyen_nhan.dien=ac_quy_yeu_hoac_hong</option>
+                <option value="cycle" data-i18n="opt_cyc">Cyclic Graph Test: A &rarr; B &rarr; A (from test_engines.py)</option>
+              </select>
+            </label>
+          </div>
+          <div id="kb4-checks" class="lab-controls"></div>
+          <div id="kb4-output" class="lab-output"></div>
+        </div>
+
+        <h2 id="checkpoint" data-i18n="h2_7">7. Knowledge Checkpoint</h2>
+        <div class="quiz-panel">
+          <div class="lab-header">
+            <h3 data-i18n="quiz_title">Quick Quiz — Backward Chaining DFS</h3>
+            <span class="lab-tag" data-i18n="common.checkpoint_badge">CHECKPOINT</span>
+          </div>
+
+          <div class="quiz-question" data-answer="2">
+            <p class="q-title" data-i18n="q1_t">1. How does <code>get_missing_questions</code> distinguish a subgoal (intermediate conclusion) from an askable root symptom?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q1_a">A. By checking if the string starts with <code>ket_luan_trung_gian.</code> only.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_b">B. By importing <code>symptoms_*.json</code> directly inside <code>backward_engine.py</code>.</button>
+              <button class="quiz-option" type="button" data-i18n="q1_c">C. By checking if the condition appears in <code>{rule["then"] for rule in rules}</code>.</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q1_fb">Correct: Checking <code>rule["then"]</code> makes <code>backward_engine.py</code> completely independent of symptom dictionary files and handles cycles even through <code>nguyen_nhan.*</code> nodes.</div>
+          </div>
+
+          <div class="quiz-question" data-answer="0">
+            <p class="q-title" data-i18n="q2_t">2. When <code>diagnoses</code> is empty after forward chaining in <code>app.py</code>, what triggers backward chaining questions?</p>
+            <div class="quiz-options">
+              <button class="quiz-option" type="button" data-i18n="q2_a">A. <code>_suggest_partial_goals()</code> ranks candidate rules by positive symptom overlap and calls <code>get_missing_questions()</code>.</button>
+              <button class="quiz-option" type="button" data-i18n="q2_b">B. The app randomly picks 6 questions from <code>symptoms_engine_fuel.json</code>.</button>
+              <button class="quiz-option" type="button" data-i18n="q2_c">C. Backward chaining raises an exception if no diagnosis fired.</button>
+            </div>
+            <div class="quiz-feedback" data-i18n="q2_fb">Correct: <code>_suggest_partial_goals()</code> selects up to 5 overlapping candidate goals and collects up to 6 missing questions.</div>
+          </div>
+        </div>
+
+        <nav class="doc-pager" aria-label="Knowledge Base pagination">
+          <a href="../knowledge-3/index.html" class="pager-link">
+            <span class="pager-dir" data-i18n="common.pager_prev">&larr; Previous</span>
+            <span class="pager-title" data-i18n="prev_title">KB 3: Forward Chaining &amp; Conflict Resolution</span>
+          </a>
+          <a href="../knowledge-5/index.html" class="pager-link next">
+            <span class="pager-dir" data-i18n="common.pager_next">Next &rarr;</span>
+            <span class="pager-title" data-i18n="next_title">KB 5: KB Validation &amp; Evaluation</span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title" data-i18n="common.toc_title">On this page</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+  </div>
+
+  <script src="../assets/katex/katex.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/interactives.js"></script>
+</body>
+</html>

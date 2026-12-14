@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-label="Architecture of Motorcycle Diagnostic Expert System">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1" />
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+      .box-accent { fill: #e0f2fe; stroke: #0369a1; stroke-width: 1.6; rx: 8; }
+      .box-warn { fill: #fef3c7; stroke: #b45309; stroke-width: 1.5; rx: 8; }
+      .box-ok { fill: #dcfce7; stroke: #15803d; stroke-width: 1.5; rx: 8; }
+      .title { font-family: Inter, Segoe UI, sans-serif; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: ui-monospace, Menlo, monospace; font-size: 11px; fill: #475569; }
+      .grp { font-family: Inter, Segoe UI, sans-serif; font-size: 11px; font-weight: 700; fill: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+      .line { stroke: #0369a1; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="430" fill="#ffffff" rx="10" />
+
+  <!-- Column 1: Data Layer -->
+  <text x="24" y="28" class="grp">1. Knowledge Base &amp; Data (data/)</text>
+  <rect x="24" y="42" width="230" height="82" class="box" />
+  <text x="38" y="65" class="title">Symptoms Dictionary (62 OAV)</text>
+  <text x="38" y="85" class="sub">symptoms_engine_fuel.json (36)</text>
+  <text x="38" y="103" class="sub">symptoms_electric_start.json (26)</text>
+
+  <rect x="24" y="142" width="230" height="86" class="box" />
+  <text x="38" y="165" class="title">Rule Knowledge Base (54 Rules)</text>
+  <text x="38" y="185" class="sub">kb_engine_fuel.json (R2_01..R2_30)</text>
+  <text x="38" y="203" class="sub">kb_electric_start.json (R3_01..R3_24)</text>
+
+  <rect x="24" y="248" width="230" height="72" class="box-warn" />
+  <text x="38" y="271" class="title">Alpha &amp; Beta Suites (25 Cases)</text>
+  <text x="38" y="291" class="sub">alpha_tests.json (15 TV2)</text>
+  <text x="38" y="308" class="sub">beta_tests.json (10 TV3)</text>
+
+  <!-- Column 2: Loader & Validator -->
+  <text x="310" y="28" class="grp">2. Ingestion &amp; QA (engine/)</text>
+  <rect x="310" y="48" width="240" height="76" class="box-accent" />
+  <text x="324" y="71" class="title">KB Loader &amp; Live Writer</text>
+  <text x="324" y="90" class="sub">engine/kb_loader.py</text>
+  <text x="324" y="107" class="sub">load_symptoms, load_rules, append_rule</text>
+
+  <rect x="310" y="142" width="240" height="86" class="box-ok" />
+  <text x="324" y="165" class="title">KB Validator (5 Checks + DFS)</text>
+  <text x="324" y="184" class="sub">engine/kb_validator.py</text>
+  <text x="324" y="202" class="sub">Schema, CF bounds, IDs, Refs, Cycles</text>
+
+  <rect x="310" y="248" width="240" height="72" class="box-accent" />
+  <text x="324" y="271" class="title">Stanford CF Math (MYCIN)</text>
+  <text x="324" y="290" class="sub">engine/cf_engine.py</text>
+  <text x="324" y="308" class="sub">AND / OR / NOT / Propagate / Combine</text>
+
+  <!-- Column 3: Inference Engines -->
+  <text x="612" y="28" class="grp">3. Inference &amp; App Layer</text>
+  <rect x="612" y="48" width="284" height="90" class="box-accent" />
+  <text x="626" y="71" class="title">Forward Chaining Engine</text>
+  <text x="626" y="90" class="sub">engine/forward_engine.py</text>
+  <text x="626" y="108" class="sub">3-Tier Conflict Sort + Multi-Pass CF</text>
+  <text x="626" y="125" class="sub">hard_alerts + diagnoses + trace</text>
+
+  <rect x="612" y="156" width="284" height="84" class="box-accent" />
+  <text x="626" y="179" class="title">Backward Chaining (DFS)</text>
+  <text x="626" y="198" class="sub">engine/backward_engine.py</text>
+  <text x="626" y="216" class="sub">get_missing_questions() + visited set</text>
+
+  <rect x="612" y="260" width="284" height="72" class="box" />
+  <text x="626" y="283" class="title">Streamlit UI &amp; Test Evaluator</text>
+  <text x="626" y="302" class="sub">app.py (3 Tabs) | tests/evaluate_tests.py</text>
+  <text x="626" y="319" class="sub">tests/test_engines.py (13 Unit Tests)</text>
+
+  <!-- Bottom note -->
+  <rect x="24" y="346" width="872" height="60" class="box" />
+  <text x="40" y="370" class="title">End-to-End Closed Loop: Observations -&gt; Forward CF Diagnosis -&gt; DFS Missing Questions -&gt; Re-Evaluate</text>
+  <text x="40" y="390" class="sub">Vehicle Frame Filter (xe_so / xe_tay_ga) | 9 Intermediate Conclusions -&gt; 15 Two-Tier Rules | 7 Safety Hard Rules | 25/25 Alpha &amp; Beta Pass</text>
+
+  <!-- Arrows -->
+  <path d="M 254 82 L 308 82" class="line" />
+  <path d="M 254 176 L 308 110" class="line" />
+  <path d="M 254 188 L 308 188" class="line" />
+  <path d="M 550 86 L 610 86" class="line" />
+  <path d="M 550 100 L 610 185" class="line" />
+  <path d="M 550 284 L 610 120" class="line" />
+  <path d="M 254 284 L 610 296" class="dash" />
+  <path d="M 754 138 L 754 154" class="line" />
+  <path d="M 754 240 L 754 258" class="line" />
+</svg>

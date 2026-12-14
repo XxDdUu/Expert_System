@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Base Directory — Motorcycle Diagnostic Expert System</title>
+  <link rel="stylesheet" href="assets/katex/katex.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body data-page="dir">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" data-i18n="common.menu">Menu</button>
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark">KB</span>
+        <span data-i18n="common.brand">Expert System Knowledge Base</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <input id="page-search" type="text" placeholder="Search directory..." data-i18n-placeholder="common.search_placeholder" autocomplete="off" />
+        <span id="search-count" class="search-count"></span>
+        <div id="search-results" class="search-results-panel"></div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-set-lang="vi">VI</button>
+        <button class="lang-btn" type="button" data-set-lang="en">EN</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="doc-shell directory-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Knowledge Base Navigation">
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_directory_grp">Overview</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="index.html" class="active" data-i18n="nav_dir">Knowledge Base Directory</a></li>
+          <li><a href="#system-architecture" data-i18n="nav_arch">System Architecture</a></li>
+          <li><a href="#learning-path" data-i18n="nav_path">Recommended Learning Path</a></li>
+          <li><a href="#source-map" data-i18n="nav_map">Project File Mapping</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <button class="sidebar-group-btn" type="button">
+          <span data-i18n="common.nav_kb_grp">Knowledge Bases</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+        <ul class="sidebar-links">
+          <li><a href="knowledge-1/index.html" data-i18n="common.nav_kb1">KB 1: OAV Representation &amp; Frames</a></li>
+          <li><a href="knowledge-2/index.html" data-i18n="common.nav_kb2">KB 2: Stanford Certainty Factors</a></li>
+          <li><a href="knowledge-3/index.html" data-i18n="common.nav_kb3">KB 3: Forward Chaining &amp; Conflict Resolution</a></li>
+          <li><a href="knowledge-4/index.html" data-i18n="common.nav_kb4">KB 4: Backward Chaining (DFS)</a></li>
+          <li><a href="knowledge-5/index.html" data-i18n="common.nav_kb5">KB 5: KB Validation &amp; Evaluation</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main directory-main">
+      <article class="doc-article">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <span data-i18n="bc_root">Motorcycle Diagnostic Expert System (Topic 9)</span>
+          <span class="sep">/</span>
+          <span data-i18n="bc_curr">Knowledge Base Directory</span>
+        </nav>
+
+        <header class="page-header">
+          <span class="kb-kicker" data-i18n="kicker">PROJECT LEARNING PORTAL</span>
+          <h1 data-i18n="title">Motorcycle Diagnostic Expert System — Knowledge Bases</h1>
+          <p class="page-lead" data-i18n="lead">
+            A structured, code-grounded learning repository covering every layer of this Rule-Based Expert System: from OAV knowledge engineering and Stanford MYCIN certainty algebra to multi-pass forward chaining, DFS backward questioning, graph validation, and Alpha/Beta evaluation.
+          </p>
+          <div class="source-pills">
+            <span class="source-pill">Python 3.10+</span>
+            <span class="source-pill">engine/*.py</span>
+            <span class="source-pill">data/*.json</span>
+            <span class="source-pill">tests/*.py</span>
+            <span class="source-pill">app.py (Streamlit)</span>
+          </div>
+        </header>
+
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-val">54</div>
+            <div class="stat-lbl" data-i18n="stat1_lbl">Production Rules (30 TV2 + 24 TV3)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">62</div>
+            <div class="stat-lbl" data-i18n="stat2_lbl">OAV Symptoms (36 + 26)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">15 / 7</div>
+            <div class="stat-lbl" data-i18n="stat3_lbl">Two-Tier Rules / Safety Hard Rules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">25/25</div>
+            <div class="stat-lbl" data-i18n="stat4_lbl">Alpha (15) &amp; Beta (10) Accuracy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">13/13</div>
+            <div class="stat-lbl" data-i18n="stat5_lbl">Unit &amp; Integration Tests Pass</div>
+          </div>
+        </div>
+
+        <h2 id="knowledge-bases" data-i18n="h2_explore">Explore Knowledge Bases</h2>
+        <p data-i18n="explore_p">
+          Each Knowledge Base below is an independent, self-contained learning guide mapped directly to the modules, JSON schemas, mathematical formulas, and test cases inside this repository.
+        </p>
+
+        <div class="kb-grid">
+          <div class="kb-card">
+            <div>
+              <div class="kb-card-top">
+                <span class="kb-kicker">KB 1</span>
+                <span class="kb-level" data-i18n="lvl_found">Foundational</span>
+              </div>
+              <h3><a href="knowledge-1/index.html" data-i18n="c1_title">OAV Representation, Vehicle Frames &amp; Modular Rule Bases</a></h3>
+              <p data-i18n="c1_desc">
+                Why symptoms and conclusions use normalized <code>object.attribute=value</code> strings, how TV2 and TV3 partition 6 object namespaces without collisions, how vehicle frames separate <code>xe_so</code> and <code>xe_tay_ga</code>, and how 2-tier rules chain through <code>ket_luan_trung_gian.*</code>.
+              </p>
+              <div class="source-pills">
+                <span class="source-pill">data/*.json</span>
+                <span class="source-pill">engine/kb_loader.py</span>
+              </div>
+            </div>
+            <div class="kb-card-footer">
+              <span data-i18n="c1_foot">Includes: OAV Rule Explorer + Quiz</span>
+              <a href="knowledge-1/index.html" data-i18n="c1_link">Open KB 1 &rarr;</a>
+            </div>
+          </div>
+
+          <div class="kb-card">
+            <div>
+              <div class="kb-card-top">
+                <span class="kb-kicker">KB 2</span>
+                <span class="kb-level" data-i18n="lvl_math">Core Math</span>
+              </div>
+              <h3><a href="knowledge-2/index.html" data-i18n="c2_title">Uncertainty Reasoning &amp; Stanford Certainty Factor (MYCIN) Algebra</a></h3>
+              <p data-i18n="c2_desc">
+                How the MYCIN certainty factor model handles incomplete and conflicting rider observations on <span class="math-inline" data-tex="[-1, 1]"></span>, exact piecewise rules in <code>cf_engine.py</code>, and full numerical traces of Chapter 4 Exercise 1 &amp; Exercise 2.
+              </p>
+              <div class="source-pills">
+                <span class="source-pill">engine/cf_engine.py</span>
+                <span class="source-pill">tests/test_engines.py</span>
+              </div>
+            </div>
+            <div class="kb-card-footer">
+              <span data-i18n="c2_foot">Includes: CF Calculator + Cycle Stepper</span>
+              <a href="knowledge-2/index.html" data-i18n="c2_link">Open KB 2 &rarr;</a>
+            </div>
+          </div>
+
+          <div class="kb-card">
+            <div>
+              <div class="kb-card-top">
+                <span class="kb-kicker">KB 3</span>
+                <span class="kb-level" data-i18n="lvl_inf">Inference Core</span>
+              </div>
+              <h3><a href="knowledge-3/index.html" data-i18n="c3_title">Multi-Pass Forward Chaining &amp; 3-Tier Conflict Resolution</a></h3>
+              <p data-i18n="c3_desc">
+                Data-driven Match-Fire inference over working memory, 3-tier conflict sorting (<code>hard_rule</code>, <code>priority</code>, specificity/CF), preventing multi-pass double-counting via <code>rule_contributions</code>, and convergence stopping criteria.
+              </p>
+              <div class="source-pills">
+                <span class="source-pill">engine/forward_engine.py</span>
+                <span class="source-pill">app.py</span>
+              </div>
+            </div>
+            <div class="kb-card-footer">
+              <span data-i18n="c3_foot">Includes: Forward Trace Simulator</span>
+              <a href="knowledge-3/index.html" data-i18n="c3_link">Open KB 3 &rarr;</a>
+            </div>
+          </div>
+
+          <div class="kb-card">
+            <div>
+              <div class="kb-card-top">
+                <span class="kb-kicker">KB 4</span>
+                <span class="kb-level" data-i18n="lvl_inf">Inference Core</span>
+              </div>
+              <h3><a href="knowledge-4/index.html" data-i18n="c4_title">Goal-Driven Backward Chaining (DFS) &amp; Missing Symptom Discovery</a></h3>
+              <p data-i18n="c4_desc">
+                How <code>get_missing_questions()</code> traverses from a diagnosis goal down through intermediate conclusions to missing root symptoms, prevents infinite recursion on <code>A &rarr; B &rarr; A</code> cycles, and powers interactive follow-up questions.
+              </p>
+              <div class="source-pills">
+                <span class="source-pill">engine/backward_engine.py</span>
+                <span class="source-pill">app.py</span>
+              </div>
+            </div>
+            <div class="kb-card-footer">
+              <span data-i18n="c4_foot">Includes: Live DFS Tree Visualizer</span>
+              <a href="knowledge-4/index.html" data-i18n="c4_link">Open KB 4 &rarr;</a>
+            </div>
+          </div>
+
+          <div class="kb-card">
+            <div>
+              <div class="kb-card-top">
+                <span class="kb-kicker">KB 5</span>
+                <span class="kb-level" data-i18n="lvl_qa">QA &amp; Evaluation</span>
+              </div>
+              <h3><a href="knowledge-5/index.html" data-i18n="c5_title">KB Validation, Cycle Detection &amp; Alpha/Beta System Evaluation</a></h3>
+              <p data-i18n="c5_desc">
+                Automating quality assurance across merged rule files with <code>validate_kb()</code> (5 strict checks + 3-color DFS cycle detection) and quantifying Top-1 &amp; Type I / Type II errors across 25 Alpha and Beta test scenarios.
+              </p>
+              <div class="source-pills">
+                <span class="source-pill">engine/kb_validator.py</span>
+                <span class="source-pill">tests/evaluate_tests.py</span>
+              </div>
+            </div>
+            <div class="kb-card-footer">
+              <span data-i18n="c5_foot">Includes: Live Validator Sandbox</span>
+              <a href="knowledge-5/index.html" data-i18n="c5_link">Open KB 5 &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="system-architecture" data-i18n="h2_arch">System Architecture</h2>
+        <p data-i18n="arch_p">
+          Unlike black-box statistical models, this Expert System strictly separates <strong>declarative domain knowledge</strong> (JSON rule and symptom files in <code>data/</code>) from the <strong>domain-independent inference and validation engines</strong> (Python modules in <code>engine/</code>). This separation allows domain contributors (TV2 and TV3) to author rules independently and even append rules live inside <code>app.py</code> without editing inference code.
+        </p>
+
+        <figure class="diagram-card">
+          <img src="assets/images/system-architecture.svg" alt="System architecture showing data files, KB loader/validator, CF forward/backward engines, and Streamlit UI" />
+          <figcaption class="diagram-caption" data-i18n="arch_cap">
+            End-to-end architecture of Topic 9: merged TV2 + TV3 knowledge bases validated before inference, powering forward CF diagnosis and backward DFS questioning.
+          </figcaption>
+        </figure>
+
+        <h2 id="learning-path" data-i18n="h2_path">Recommended Learning Path</h2>
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div>
+              <h4 data-i18n="s1_h">Start with Knowledge Representation (<a href="knowledge-1/index.html">KB 1</a>)</h4>
+              <p data-i18n="s1_p">Understand the OAV string contract, namespace partitioning, vehicle frames, and why two-tier rules exist before reading any inference code.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div>
+              <h4 data-i18n="s2_h">Master the Uncertainty Math (<a href="knowledge-2/index.html">KB 2</a>)</h4>
+              <p data-i18n="s2_p">Learn the 6 Stanford CF primitives in <code>engine/cf_engine.py</code> and verify them by hand against MYCIN Chapter 4 Exercises 1 and 2.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div>
+              <h4 data-i18n="s3_h">Study Data-Driven Forward Chaining (<a href="knowledge-3/index.html">KB 3</a>)</h4>
+              <p data-i18n="s3_p">Follow how <code>run_forward_chaining()</code> orders competing rules with 3-tier conflict resolution and accumulates multi-rule evidence without double-counting.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <div>
+              <h4 data-i18n="s4_h">Close the Loop with Backward Chaining (<a href="knowledge-4/index.html">KB 4</a>)</h4>
+              <p data-i18n="s4_p">See how <code>get_missing_questions()</code> uses cycle-safe DFS to ask only the missing root symptoms needed to confirm or refute a hypothesis.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <div>
+              <h4 data-i18n="s5_h">Verify Integrity &amp; Accuracy (<a href="knowledge-5/index.html">KB 5</a>)</h4>
+              <p data-i18n="s5_p">Inspect how <code>validate_kb()</code> protects merged rules via 3-color DFS and how <code>evaluate_tests.py</code> measures 25/25 Alpha &amp; Beta accuracy.</p>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="source-map" data-i18n="h2_map">Project File Mapping</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="th_file">Project File</th>
+                <th data-i18n="th_role">Role in System</th>
+                <th data-i18n="th_kb">Mapped Knowledge Base</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>data/symptoms_engine_fuel.json</code></td>
+                <td data-i18n="r_sym2">36 OAV symptoms (<code>dong_co</code>, <code>nhien_lieu</code>, <code>truyen_dong</code>, <code>an_toan</code>)</td>
+                <td><a href="knowledge-1/index.html">KB 1</a></td>
+              </tr>
+              <tr>
+                <td><code>data/symptoms_electric_start.json</code></td>
+                <td data-i18n="r_sym3">26 OAV symptoms (<code>khoi_dong</code>, <code>dien</code>)</td>
+                <td><a href="knowledge-1/index.html">KB 1</a></td>
+              </tr>
+              <tr>
+                <td><code>data/kb_engine_fuel.json</code></td>
+                <td data-i18n="r_kb2">30 rules <code>R2_01</code>–<code>R2_30</code> (incl. 5 Tier-1, 6 Tier-2, 5 Hard Rules)</td>
+                <td><a href="knowledge-1/index.html">KB 1</a>, <a href="knowledge-3/index.html">KB 3</a></td>
+              </tr>
+              <tr>
+                <td><code>data/kb_electric_start.json</code></td>
+                <td data-i18n="r_kb3">24 rules <code>R3_01</code>–<code>R3_24</code> (incl. 4 Tier-1, 9 Tier-2, 2 Hard Rules)</td>
+                <td><a href="knowledge-1/index.html">KB 1</a>, <a href="knowledge-4/index.html">KB 4</a></td>
+              </tr>
+              <tr>
+                <td><code>engine/kb_loader.py</code></td>
+                <td data-i18n="r_loader">Loads/merges JSON KBs and appends live rules with duplicate ID guards</td>
+                <td><a href="knowledge-1/index.html">KB 1</a></td>
+              </tr>
+              <tr>
+                <td><code>engine/cf_engine.py</code></td>
+                <td data-i18n="r_cf">6 Stanford CF operations (AND, OR, NOT, propagate, combine, convergence)</td>
+                <td><a href="knowledge-2/index.html">KB 2</a></td>
+              </tr>
+              <tr>
+                <td><code>engine/forward_engine.py</code></td>
+                <td data-i18n="r_fwd">3-tier conflict sorting &amp; multi-pass CF forward chaining with trace</td>
+                <td><a href="knowledge-3/index.html">KB 3</a></td>
+              </tr>
+              <tr>
+                <td><code>engine/backward_engine.py</code></td>
+                <td data-i18n="r_bwd">Cycle-safe DFS backward chaining for missing root symptoms</td>
+                <td><a href="knowledge-4/index.html">KB 4</a></td>
+              </tr>
+              <tr>
+                <td><code>engine/kb_validator.py</code></td>
+                <td data-i18n="r_val">5-check static validator &amp; 3-color DFS cycle detector</td>
+                <td><a href="knowledge-5/index.html">KB 5</a></td>
+              </tr>
+              <tr>
+                <td><code>data/alpha_tests.json</code> &amp; <code>data/beta_tests.json</code></td>
+                <td data-i18n="r_tests">15 clean/2-tier/hard-rule Alpha cases + 10 sparse/noisy/conflicting Beta cases</td>
+                <td><a href="knowledge-5/index.html">KB 5</a></td>
+              </tr>
+              <tr>
+                <td><code>tests/evaluate_tests.py</code> &amp; <code>tests/test_engines.py</code></td>
+                <td data-i18n="r_eval">Automated Type I / Type II evaluator + 13 unit &amp; Chapter 4 tests</td>
+                <td><a href="knowledge-2/index.html">KB 2</a>, <a href="knowledge-5/index.html">KB 5</a></td>
+              </tr>
+              <tr>
+                <td><code>app.py</code></td>
+                <td data-i18n="r_app">3-tab Streamlit workspace tying diagnosis, KB authoring, and QA together</td>
+                <td><a href="knowledge-3/index.html">KB 3</a>, <a href="knowledge-4/index.html">KB 4</a>, <a href="knowledge-5/index.html">KB 5</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="assets/katex/katex.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
