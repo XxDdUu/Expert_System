@@ -15,6 +15,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 import sys
+import unicodedata
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -123,6 +124,22 @@ def _humanize_fact(
     if key in target_labels:
         return target_labels[key]
     return key
+
+
+def _normalize_vi(text: str) -> str:
+    """Lowercase and strip Vietnamese diacritics for forgiving search matching."""
+    text = text.replace("đ", "d").replace("Đ", "d").lower()
+    decomposed = unicodedata.normalize("NFD", text)
+    return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+
+
+def _matches_search(query: str, text: str) -> bool:
+    """Return True if all whitespace-separated tokens in query appear in text."""
+    tokens = _normalize_vi(query).split()
+    if not tokens:
+        return True
+    haystack = _normalize_vi(text)
+    return all(tok in haystack for tok in tokens)
 
 
 def _cf_level_text(cf_val: float) -> str:
@@ -272,7 +289,7 @@ def _render_diagnosis_tab(
             _apply_facts_to_state(selected_vtype, compatible, rules)
             st.rerun()
 
-        st.caption("Kịch bản mẫu nhanh:")
+        st.caption("Triệu chứng gợi ý:")
         demo_cols = st.columns(4)
         case_map = {c["case_id"]: c for c in test_cases}
         if demo_cols[0].button("Rung đầu", width="stretch"):
@@ -309,8 +326,9 @@ def _render_diagnosis_tab(
         search_col, cat_col = st.columns([1.35, 1.0])
         search_text = search_col.text_input(
             "Tìm nhanh triệu chứng",
-            placeholder="Ví dụ: rung đầu, đề, khói trắng, phanh...",
-        ).strip().lower()
+            placeholder="Ví dụ: rung đầu, hư phanh...",
+            help="Hỗ trợ gõ có dấu hoặc không dấu; nhấn Enter hoặc click ra ngoài ô để lọc.",
+        ).strip()
         cat_choices = ["all"] + CATEGORY_ORDER
         chosen_cat = cat_col.selectbox(
             "Nhóm triệu chứng",
@@ -320,6 +338,7 @@ def _render_diagnosis_tab(
 
         st.caption("Mức độ chắc chắn (CF): 1.0 (Chắc chắn) | 0.7 (Khá rõ) | 0.4 (Nghi ngờ) | -0.8 (Không có)")
 
+        matched_categories = 0
         for cat in CATEGORY_ORDER:
             if chosen_cat != "all" and cat != chosen_cat:
                 continue
@@ -328,13 +347,14 @@ def _render_diagnosis_tab(
                 for code, meta in symptoms.items()
                 if meta.get("category") == cat
                 and selected_vtype in meta.get("vehicle_type", [])
-                and (
-                    not search_text
-                    or search_text in meta.get("question", "").lower()
+                and _matches_search(
+                    search_text,
+                    f"{meta.get('question', '')} {CATEGORY_LABELS.get(cat, '')}",
                 )
             ]
             if not cat_items:
                 continue
+            matched_categories += 1
 
             selected_in_cat = sum(
                 1 for code, _ in cat_items if st.session_state.get(f"chk_{code}", False)
@@ -361,6 +381,12 @@ def _render_diagnosis_tab(
                             key=f"cf_{code}",
                         )
 
+        if matched_categories == 0:
+            st.info(
+                "Không tìm thấy triệu chứng nào khớp với từ khóa cho dòng xe đang chọn. "
+                "Hãy thử từ khóa ngắn hơn hoặc chọn 'Tất cả nhóm'."
+            )
+
         _sync_symptom_widgets(symptoms, selected_vtype)
         sel_facts = st.session_state.selected_facts
 
@@ -374,7 +400,17 @@ def _render_diagnosis_tab(
                     }
                     for k, v in sel_facts.items()
                 ]
-                st.dataframe(selected_rows, width="stretch", hide_index=True)
+                st.dataframe(
+                    selected_rows,
+                    width="stretch",
+                    hide_index=True,
+                    row_height=56,
+                    column_config={
+                        "Triệu chứng": st.column_config.TextColumn("Triệu chứng", width="large"),
+                        "Mức độ": st.column_config.TextColumn("Mức độ", width="small"),
+                        "CF": st.column_config.NumberColumn("CF", width="small", format="%.2f"),
+                    },
+                )
 
         if st.button(
             "Chẩn đoán (Forward Chaining)",
@@ -400,152 +436,173 @@ def _render_diagnosis_tab(
                 "Chọn dòng xe và tick các triệu chứng ở cột bên trái (hoặc chọn kịch bản mẫu), "
                 "sau đó nhấn Chẩn đoán."
             )
-            return
+        else:
+            if result["hard_alerts"]:
+                for alert in result["hard_alerts"]:
+                    st.error(
+                        f"CẢNH BÁO AN TOÀN KHẨN CẤP ({alert['rule_id']})\n\n"
+                        f"**{alert['diagnosis_name']}** — Độ tin cậy {alert['cf'] * 100:.1f}%\n\n"
+                        f"**Xử lý ngay:** {alert['remedy']}"
+                    )
 
-        if result["hard_alerts"]:
-            for alert in result["hard_alerts"]:
-                st.error(
-                    f"CẢNH BÁO AN TOÀN KHẨN CẤP ({alert['rule_id']})\n\n"
-                    f"**{alert['diagnosis_name']}** — Độ tin cậy {alert['cf'] * 100:.1f}%\n\n"
-                    f"**Xử lý ngay:** {alert['remedy']}"
+            diagnoses = result["diagnoses"]
+
+            # Summary metrics
+            m1, m2, m3 = st.columns(3)
+            if diagnoses:
+                top = diagnoses[0]
+                m1.metric("Số nguyên nhân", len(diagnoses))
+                m2.metric("Độ chắc chắn", f"{top['cf'] * 100:.1f}%")
+                m3.metric(
+                    "Mức độ",
+                    URGENCY_LABELS.get(top["urgency"], top["urgency"]),
+                    f"{result['iterations']} vòng / {len(result['trace'])} luật",
                 )
+            else:
+                m1.metric("Số nguyên nhân", 0)
+                m2.metric("Độ chắc chắn", "0.0%")
+                m3.metric("Luật kích hoạt", len(result["trace"]))
 
-        diagnoses = result["diagnoses"]
-
-        # Summary metrics
-        m1, m2, m3 = st.columns(3)
-        if diagnoses:
-            top = diagnoses[0]
-            m1.metric("Số nguyên nhân", len(diagnoses))
-            m2.metric("Độ chắc chắn Top-1", f"{top['cf'] * 100:.1f}%")
-            m3.metric(
-                "Mức độ",
-                URGENCY_LABELS.get(top["urgency"], top["urgency"]),
-                f"{result['iterations']} vòng / {len(result['trace'])} luật",
-            )
-        else:
-            m1.metric("Số nguyên nhân", 0)
-            m2.metric("Độ chắc chắn Top-1", "0.0%")
-            m3.metric("Luật kích hoạt", len(result["trace"]))
-
-        if not diagnoses:
-            st.warning(
-                "Chưa đủ triệu chứng để suy ra nguyên nhân cụ thể. "
-                "Hãy bấm Xác minh thêm bằng Suy diễn lùi bên dưới."
-            )
-        else:
-            st.markdown("#### Top nguyên nhân khả dĩ nhất")
-            for idx, diag in enumerate(diagnoses[:3], start=1):
-                cf_val = float(diag["cf"])
-                pct = max(0.0, min(1.0, cf_val))
-                urgency_txt = URGENCY_LABELS.get(diag["urgency"], diag["urgency"])
-                with st.container(border=True):
-                    st.markdown(f"**#{idx}. {diag['diagnosis_name']}** — {urgency_txt}")
-                    st.progress(
-                        pct,
-                        text=f"Độ chắc chắn: {cf_val * 100:.1f}% (CF = {cf_val:.4f})",
-                    )
-                    st.markdown(f"**Hướng dẫn xử lý:** {diag['remedy']}")
-
-            if len(diagnoses) > 3:
-                with st.expander(f"Xem thêm {len(diagnoses) - 3} nguyên nhân khác"):
-                    extra_rows = [
-                        {
-                            "Hạng": idx,
-                            "Nguyên nhân": d["diagnosis_name"],
-                            "Mức độ": URGENCY_LABELS.get(d["urgency"], d["urgency"]),
-                            "CF": round(d["cf"], 4),
-                        }
-                        for idx, d in enumerate(diagnoses[3:], start=4)
-                    ]
-                    st.dataframe(extra_rows, width="stretch", hide_index=True)
-
-        if result["intermediate_facts"]:
-            with st.expander(
-                f"Kết luận trung gian 2 tầng ({len(result['intermediate_facts'])})"
-            ):
-                inter_rows = [
-                    {
-                        "Kết luận trung gian": inter["diagnosis_name"],
-                        "Mức độ": URGENCY_LABELS.get(inter["urgency"], inter["urgency"]),
-                        "CF": round(inter["cf"], 4),
-                    }
-                    for inter in result["intermediate_facts"]
-                ]
-                st.dataframe(inter_rows, width="stretch", hide_index=True)
-
-        # Backward Chaining verification
-        if st.button(
-            "Xác minh thêm bằng Suy diễn lùi (Backward Chaining)",
-            width="stretch",
-        ):
-            st.session_state.show_backward = True
-
-        if st.session_state.show_backward:
-            with st.container(border=True):
-                st.markdown("#### Suy diễn lùi — Kiểm tra triệu chứng còn thiếu")
-                if diagnoses:
-                    target_goal = diagnoses[0]["code"]
-                    target_label = diagnoses[0]["diagnosis_name"]
-                    missing_keys = get_missing_questions(
-                        goal=target_goal,
-                        known_facts=st.session_state.selected_facts,
-                        rules=rules,
-                        vehicle_type=selected_vtype,
-                    )
-                    st.caption(f"Đang xác minh nguyên nhân: {target_label}")
-                else:
-                    missing_keys = _suggest_partial_goals(
-                        selected_vtype, st.session_state.selected_facts, rules
-                    )
-                    st.caption("Gợi ý các câu hỏi liên quan đến triệu chứng đã chọn:")
-
-                missing_keys = [k for k in missing_keys if k in symptoms]
-
-                if not missing_keys:
-                    st.success(
-                        "Tất cả triệu chứng liên quan đến nguyên nhân hàng đầu đã được cung cấp."
-                    )
-                else:
-                    with st.form("backward_questions_form"):
-                        answers: dict[str, float] = {}
-                        answer_options = [
-                            "Chưa kiểm tra",
-                            "Chắc chắn (1.0)",
-                            "Khá rõ (0.7)",
-                            "Nghi ngờ (0.4)",
-                            "Không có (-0.8)",
-                        ]
-                        for q_key in missing_keys:
-                            q_meta = symptoms[q_key]
-                            choice = st.radio(
-                                q_meta["question"],
-                                options=answer_options,
-                                horizontal=True,
-                                key=f"bw_{q_key}",
-                            )
-                            if choice in CF_PRESETS:
-                                answers[q_key] = CF_PRESETS[choice]
-                        submitted = st.form_submit_button(
-                            "Cập nhật triệu chứng & Chẩn đoán lại",
-                            type="primary",
-                            width="stretch",
+            if not diagnoses:
+                st.warning(
+                    "Chưa đủ triệu chứng để suy ra nguyên nhân cụ thể. "
+                    "Hãy bấm Xác minh thêm bằng Suy diễn lùi bên dưới."
+                )
+            else:
+                st.markdown("#### Top nguyên nhân khả dĩ nhất")
+                for idx, diag in enumerate(diagnoses[:3], start=1):
+                    cf_val = float(diag["cf"])
+                    pct = max(0.0, min(1.0, cf_val))
+                    urgency_txt = URGENCY_LABELS.get(diag["urgency"], diag["urgency"])
+                    with st.container(border=True):
+                        st.markdown(f"**#{idx}. {diag['diagnosis_name']}** — {urgency_txt}")
+                        st.progress(
+                            pct,
+                            text=f"Độ chắc chắn: {cf_val * 100:.1f}% (CF = {cf_val:.4f})",
                         )
-                        if submitted:
-                            if not answers:
-                                st.warning("Hãy chọn mức độ cho ít nhất 1 câu hỏi ở trên.")
-                            else:
-                                merged_facts = dict(st.session_state.selected_facts)
-                                merged_facts.update(answers)
-                                _apply_facts_to_state(
-                                    selected_vtype,
-                                    merged_facts,
-                                    rules,
-                                    notice=f"Đã bổ sung {len(answers)} câu trả lời từ Suy diễn lùi và cập nhật CF.",
-                                )
-                                st.rerun()
+                        st.markdown(f"**Hướng dẫn xử lý:** {diag['remedy']}")
 
-        # Explanation Trace (Table)
+                if len(diagnoses) > 3:
+                    with st.expander(f"Xem thêm {len(diagnoses) - 3} nguyên nhân khác"):
+                        extra_rows = [
+                            {
+                                "Hạng": idx,
+                                "Nguyên nhân": d["diagnosis_name"],
+                                "Mức độ": URGENCY_LABELS.get(d["urgency"], d["urgency"]),
+                                "CF": round(d["cf"], 4),
+                            }
+                            for idx, d in enumerate(diagnoses[3:], start=4)
+                        ]
+                        st.dataframe(
+                            extra_rows,
+                            width="stretch",
+                            hide_index=True,
+                            row_height=52,
+                            column_config={
+                                "Hạng": st.column_config.NumberColumn("Hạng", width="small", format="%d"),
+                                "Nguyên nhân": st.column_config.TextColumn("Nguyên nhân", width="large"),
+                                "Mức độ": st.column_config.TextColumn("Mức độ", width="small"),
+                                "CF": st.column_config.NumberColumn("CF", width="small", format="%.4f"),
+                            },
+                        )
+
+            if result["intermediate_facts"]:
+                with st.expander(
+                    f"Kết luận trung gian 2 tầng ({len(result['intermediate_facts'])})"
+                ):
+                    inter_rows = [
+                        {
+                            "Kết luận trung gian": inter["diagnosis_name"],
+                            "Mức độ": URGENCY_LABELS.get(inter["urgency"], inter["urgency"]),
+                            "CF": round(inter["cf"], 4),
+                        }
+                        for inter in result["intermediate_facts"]
+                    ]
+                    st.dataframe(
+                        inter_rows,
+                        width="stretch",
+                        hide_index=True,
+                        row_height=52,
+                        column_config={
+                            "Kết luận trung gian": st.column_config.TextColumn("Kết luận trung gian", width="large"),
+                            "Mức độ": st.column_config.TextColumn("Mức độ", width="small"),
+                            "CF": st.column_config.NumberColumn("CF", width="small", format="%.4f"),
+                        },
+                    )
+
+            # Backward Chaining verification
+            if st.button(
+                "Xác minh thêm bằng Suy diễn lùi (Backward Chaining)",
+                width="stretch",
+            ):
+                st.session_state.show_backward = True
+
+            if st.session_state.show_backward:
+                with st.container(border=True):
+                    st.markdown("#### Suy diễn lùi — Kiểm tra triệu chứng còn thiếu")
+                    if diagnoses:
+                        target_goal = diagnoses[0]["code"]
+                        target_label = diagnoses[0]["diagnosis_name"]
+                        missing_keys = get_missing_questions(
+                            goal=target_goal,
+                            known_facts=st.session_state.selected_facts,
+                            rules=rules,
+                            vehicle_type=selected_vtype,
+                        )
+                        st.caption(f"Đang xác minh nguyên nhân: {target_label}")
+                    else:
+                        missing_keys = _suggest_partial_goals(
+                            selected_vtype, st.session_state.selected_facts, rules
+                        )
+                        st.caption("Gợi ý các câu hỏi liên quan đến triệu chứng đã chọn:")
+
+                    missing_keys = [k for k in missing_keys if k in symptoms]
+
+                    if not missing_keys:
+                        st.success(
+                            "Tất cả triệu chứng liên quan đến nguyên nhân hàng đầu đã được cung cấp."
+                        )
+                    else:
+                        with st.form("backward_questions_form"):
+                            answers: dict[str, float] = {}
+                            answer_options = [
+                                "Chưa kiểm tra",
+                                "Chắc chắn (1.0)",
+                                "Khá rõ (0.7)",
+                                "Nghi ngờ (0.4)",
+                                "Không có (-0.8)",
+                            ]
+                            for q_key in missing_keys:
+                                q_meta = symptoms[q_key]
+                                choice = st.radio(
+                                    q_meta["question"],
+                                    options=answer_options,
+                                    horizontal=True,
+                                    key=f"bw_{q_key}",
+                                )
+                                if choice in CF_PRESETS:
+                                    answers[q_key] = CF_PRESETS[choice]
+                            submitted = st.form_submit_button(
+                                "Cập nhật triệu chứng & Chẩn đoán lại",
+                                type="primary",
+                                width="stretch",
+                            )
+                            if submitted:
+                                if not answers:
+                                    st.warning("Hãy chọn mức độ cho ít nhất 1 câu hỏi ở trên.")
+                                else:
+                                    merged_facts = dict(st.session_state.selected_facts)
+                                    merged_facts.update(answers)
+                                    _apply_facts_to_state(
+                                        selected_vtype,
+                                        merged_facts,
+                                        rules,
+                                        notice=f"Đã bổ sung {len(answers)} câu trả lời từ Suy diễn lùi và cập nhật CF.",
+                                    )
+                                    st.rerun()
+
+    # Full-width Explanation Trace below the 2 columns so no column gets clipped
+    if result:
         with st.expander(
             f"Giải thích chuỗi suy luận — {len(result['trace'])} bước"
         ):
@@ -554,27 +611,27 @@ def _render_diagnosis_tab(
             else:
                 trace_rows = []
                 for idx, step in enumerate(result["trace"], start=1):
-                    cond_str = "; ".join(
-                        f"{_humanize_fact(k, symptoms, target_labels)} ({v})"
+                    cond_str = "\n\n".join(
+                        f"• {_humanize_fact(k, symptoms, target_labels)} ({v})"
                         for k, v in step["matched_facts"].items()
                     )
+                    old_txt = "—" if step["old_cf"] is None else f"{step['old_cf']:.4f}"
                     trace_rows.append(
                         {
-                            "Bước": idx,
-                            "Vòng": step["iteration"],
+                            "Bước": str(idx),
+                            "Vòng": str(step["iteration"]),
                             "Mã luật": step["rule_id"],
                             "Logic": step["logic"],
                             "Điều kiện khớp": cond_str,
-                            "CF tiền đề": step["cf_premise"],
-                            "CF luật": step["cf_rule"],
-                            "CF suy ra": step["cf_inferred"],
                             "Kết luận": step["diagnosis_name"],
-                            "CF trước": step["old_cf"] if step["old_cf"] is not None else "—",
-                            "CF sau": step["new_cf"],
+                            "CF tiền đề": f"{step['cf_premise']:.4f}",
+                            "CF luật": f"{step['cf_rule']:.2f}",
+                            "CF suy ra": f"{step['cf_inferred']:.4f}",
+                            "CF trước → sau": f"{old_txt} → {step['new_cf']:.4f}",
                             "Khẩn cấp": "Có" if step["hard_rule"] else "Không",
                         }
                     )
-                st.dataframe(trace_rows, width="stretch", hide_index=True)
+                st.table(trace_rows, width="stretch", hide_index=True)
 
 
 def _render_kb_tab(
@@ -655,8 +712,8 @@ def _render_kb_tab(
             continue
         if keyword:
             human_conds = [_humanize_fact(c, symptoms, target_labels) for c in conds]
-            blob = " ".join([rid, r.get("diagnosis_name", ""), *human_conds]).lower()
-            if keyword not in blob:
+            blob = " ".join([rid, r.get("diagnosis_name", ""), *human_conds])
+            if not _matches_search(keyword, blob):
                 continue
         filtered_rules.append(r)
 
@@ -664,22 +721,32 @@ def _render_kb_tab(
     for r in filtered_rules:
         logic = "AND" if r.get("if_all") else "OR"
         conds = r.get("if_all") or r.get("if_any") or []
-        human_conds = "; ".join(_humanize_fact(c, symptoms, target_labels) for c in conds)
+        human_conds = "\n\n".join(
+            f"• {_humanize_fact(c, symptoms, target_labels)}" for c in conds
+        )
         vtype_txt = ", ".join(VEHICLE_SHORT.get(v, v) for v in r.get("vehicle_type", []))
         table_rows.append(
             {
                 "Mã luật": r["rule_id"],
                 "Dòng xe": vtype_txt,
-                "Ưu tiên": r.get("priority"),
+                "Ưu tiên": str(r.get("priority", "")),
                 "Khẩn cấp": "Có" if r.get("hard_rule") else "Không",
                 "Logic": logic,
                 "Điều kiện": human_conds,
                 "Kết luận": r.get("diagnosis_name", ""),
-                "CF": r.get("cf_rule"),
+                "CF": f"{float(r.get('cf_rule', 0.0)):.2f}",
                 "Mức độ": URGENCY_LABELS.get(r.get("urgency", ""), r.get("urgency", "")),
             }
         )
-    st.dataframe(table_rows, width="stretch", hide_index=True)
+    if not table_rows:
+        st.info("Không có luật nào khớp với bộ lọc hiện tại.")
+    else:
+        st.table(
+            table_rows,
+            width="stretch",
+            height=540,
+            hide_index=True,
+        )
 
     st.divider()
     st.subheader("Thêm luật mới trực tiếp vào JSON")
@@ -724,10 +791,6 @@ def _render_kb_tab(
                 else f"[Trung gian] {target_labels.get(k, k)}"
             ),
         )
-        extra_conds_raw = st.text_input(
-            "Điều kiện bổ sung (tùy chọn, phân tách dấu phẩy)",
-            placeholder="Để trống nếu đã chọn ở trên",
-        )
         new_then = st.text_input(
             "Mã kết luận nội bộ (chuẩn OAV)",
             placeholder="VD: nguyen_nhan.dong_co=loi_demo_moi",
@@ -743,8 +806,7 @@ def _render_kb_tab(
 
         submit_rule = st.form_submit_button("Lưu luật mới vào JSON", type="primary")
         if submit_rule:
-            extra_conds = [c.strip() for c in extra_conds_raw.split(",") if c.strip()]
-            all_conds = list(dict.fromkeys(selected_conds + extra_conds))
+            all_conds = list(dict.fromkeys(selected_conds))
 
             validation_msgs: list[str] = []
             if not new_rule_id.strip():
@@ -861,10 +923,11 @@ def _render_validation_tab(rules: list[dict], target_labels: dict[str, str]) -> 
             rec["expected_top_diagnosis"], rec["expected_top_diagnosis"]
         )
         act_name = rec["actual_diagnosis_name"] or "(không có)"
+        suite_short = "Alpha" if "Alpha" in rec["suite"] else "Beta"
         rows.append(
             {
                 "Mã ca": rec["case_id"],
-                "Bộ test": rec["suite"],
+                "Bộ test": suite_short,
                 "Dòng xe": VEHICLE_SHORT.get(rec["vehicle_type"], rec["vehicle_type"]),
                 "Mô tả": rec["description"],
                 "Chẩn đoán kỳ vọng": exp_name,
@@ -877,7 +940,24 @@ def _render_validation_tab(rules: list[dict], target_labels: dict[str, str]) -> 
                 "Trạng thái": "PASS" if rec["passed"] else "FAIL",
             }
         )
-    st.dataframe(rows, width="stretch", hide_index=True)
+    st.dataframe(
+        rows,
+        width="stretch",
+        height=560,
+        hide_index=True,
+        row_height=74,
+        column_config={
+            "Mã ca": st.column_config.TextColumn("Mã ca", width=80),
+            "Bộ test": st.column_config.TextColumn("Bộ test", width=72),
+            "Dòng xe": st.column_config.TextColumn("Dòng xe", width=80),
+            "Mô tả": st.column_config.TextColumn("Mô tả", width=245),
+            "Chẩn đoán kỳ vọng": st.column_config.TextColumn("Chẩn đoán kỳ vọng", width=200),
+            "Chẩn đoán thực tế": st.column_config.TextColumn("Chẩn đoán thực tế", width=200),
+            "CF": st.column_config.NumberColumn("CF", width=65, format="%.4f"),
+            "Khẩn cấp (TT/KV)": st.column_config.TextColumn("Khẩn cấp (TT/KV)", width=100),
+            "Trạng thái": st.column_config.TextColumn("Trạng thái", width=72),
+        },
+    )
 
     if summary["failed_cases"]:
         fail_rows = [
@@ -893,7 +973,19 @@ def _render_validation_tab(rules: list[dict], target_labels: dict[str, str]) -> 
             for f in summary["failed_cases"]
         ]
         st.warning(f"Có {len(fail_rows)} ca chưa đạt:")
-        st.dataframe(fail_rows, width="stretch", hide_index=True)
+        st.dataframe(
+            fail_rows,
+            width="stretch",
+            hide_index=True,
+            row_height=68,
+            column_config={
+                "Mã ca": st.column_config.TextColumn("Mã ca", width=80),
+                "Kỳ vọng": st.column_config.TextColumn("Kỳ vọng", width=230),
+                "Thực tế": st.column_config.TextColumn("Thực tế", width=230),
+                "CF": st.column_config.NumberColumn("CF", width=70, format="%.4f"),
+                "Phân loại lỗi": st.column_config.TextColumn("Phân loại lỗi", width=420),
+            },
+        )
 
     with st.expander("Nạp một ca test sang Tab Chẩn đoán"):
         case_lookup = {r["case_id"]: r for r in summary["results"]}

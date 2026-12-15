@@ -1,7 +1,9 @@
 [
   {
     "rule_id": "R2_01",
-    "vehicle_type": ["xe_tay_ga"],
+    "vehicle_type": [
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -17,7 +19,10 @@
   },
   {
     "rule_id": "R2_02",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -33,7 +38,10 @@
   },
   {
     "rule_id": "R2_03",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -49,7 +57,10 @@
   },
   {
     "rule_id": "R2_04",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -65,7 +76,10 @@
   },
   {
     "rule_id": "R2_05",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -81,7 +95,9 @@
   },
   {
     "rule_id": "R2_06",
-    "vehicle_type": ["xe_tay_ga"],
+    "vehicle_type": [
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -97,7 +113,10 @@
   },
   {
     "rule_id": "R2_07",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -113,7 +132,10 @@
   },
   {
     "rule_id": "R2_08",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -129,7 +151,10 @@
   },
   {
     "rule_id": "R2_09",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -145,7 +170,10 @@
   },
   {
     "rule_id": "R2_10",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -161,7 +189,10 @@
   },
   {
     "rule_id": "R2_11",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -177,7 +208,9 @@
   },
   {
     "rule_id": "R2_12",
-    "vehicle_type": ["xe_tay_ga"],
+    "vehicle_type": [
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -193,7 +226,10 @@
   },
   {
     "rule_id": "R2_13",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -209,7 +245,10 @@
   },
   {
     "rule_id": "R2_14",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -225,7 +264,10 @@
   },
   {
     "rule_id": "R2_15",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -241,7 +283,10 @@
   },
   {
     "rule_id": "R2_16",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -257,7 +302,10 @@
   },
   {
     "rule_id": "R2_17",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -273,7 +321,10 @@
   },
   {
     "rule_id": "R2_18",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -289,7 +340,10 @@
   },
   {
     "rule_id": "R2_19",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 3,
     "hard_rule": false,
     "if_all": [
@@ -305,7 +359,9 @@
   },
   {
     "rule_id": "R2_20",
-    "vehicle_type": ["xe_tay_ga"],
+    "vehicle_type": [
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -321,7 +377,9 @@
   },
   {
     "rule_id": "R2_21",
-    "vehicle_type": ["xe_tay_ga"],
+    "vehicle_type": [
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -337,7 +395,9 @@
   },
   {
     "rule_id": "R2_22",
-    "vehicle_type": ["xe_tay_ga"],
+    "vehicle_type": [
+      "xe_tay_ga"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -352,7 +412,9 @@
   },
   {
     "rule_id": "R2_23",
-    "vehicle_type": ["xe_so"],
+    "vehicle_type": [
+      "xe_so"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -368,7 +430,9 @@
   },
   {
     "rule_id": "R2_24",
-    "vehicle_type": ["xe_so"],
+    "vehicle_type": [
+      "xe_so"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [],
@@ -384,7 +448,9 @@
   },
   {
     "rule_id": "R2_25",
-    "vehicle_type": ["xe_so"],
+    "vehicle_type": [
+      "xe_so"
+    ],
     "priority": 2,
     "hard_rule": false,
     "if_all": [
@@ -399,7 +465,10 @@
   },
   {
     "rule_id": "R2_26",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 1,
     "hard_rule": true,
     "if_all": [],
@@ -415,7 +484,10 @@
   },
   {
     "rule_id": "R2_27",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 1,
     "hard_rule": true,
     "if_all": [
@@ -430,7 +502,10 @@
   },
   {
     "rule_id": "R2_28",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 1,
     "hard_rule": true,
     "if_all": [
@@ -445,7 +520,10 @@
   },
   {
     "rule_id": "R2_29",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 1,
     "hard_rule": true,
     "if_all": [
@@ -460,7 +538,10 @@
   },
   {
     "rule_id": "R2_30",
-    "vehicle_type": ["xe_so", "xe_tay_ga"],
+    "vehicle_type": [
+      "xe_so",
+      "xe_tay_ga"
+    ],
     "priority": 1,
     "hard_rule": true,
     "if_all": [
@@ -472,5 +553,23 @@
     "diagnosis_name": "Rò rỉ nhiên liệu — Nguy cơ cháy nổ cao",
     "remedy": "Dừng xe ngay lập tức, tắt khóa điện, tránh xa nguồn lửa và đưa đi kiểm tra ống dẫn xăng.",
     "urgency": "khan_cap"
+  },
+  {
+    "rule_id": "R_DEMO_01",
+    "vehicle_type": [
+      "xe_tay_ga",
+      "xe_so"
+    ],
+    "priority": 2,
+    "hard_rule": false,
+    "if_all": [
+      "khoi_dong.tieng_de=quay_yeu"
+    ],
+    "if_any": [],
+    "then": "nguyen_nhan.dong_co=demo_helo",
+    "cf_rule": 0.9,
+    "diagnosis_name": "chỉ là demo thôi hahaa",
+    "remedy": "chưa có",
+    "urgency": "trung_binh"
   }
 ]
