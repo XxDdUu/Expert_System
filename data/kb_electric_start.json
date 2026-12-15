@@ -44,7 +44,7 @@
     "if_any": [],
     "then": "ket_luan_trung_gian.dien=dien_ap_he_thong_thap",
     "cf_rule": 0.80,
-    "diagnosis_name": "Điện áp nguồn một chiều 12V không đủ tải khởi động",
+    "diagnosis_name": "Điện áp nguồn một chiều 12V toàn hệ thống suy giảm",
     "remedy": "Đo sụt áp bình ắc quy khi bấm đề và kiểm tra tình trạng tích điện của ắc quy.",
     "urgency": "trung_binh"
   },
